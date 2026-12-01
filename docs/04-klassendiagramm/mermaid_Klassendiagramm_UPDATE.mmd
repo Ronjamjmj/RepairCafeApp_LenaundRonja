@@ -1,16 +1,13 @@
 classDiagram
     direction TB
 
-%% ===== INTERFACES =====
-
-    class Exportierbar {
+%% ===== INTERFACE (NUR DAS NÖTIGSTE) =====
+    class IBenachrichtigungsdienst {
         <<interface>>
-        +exportiereAlsCsv() File
-        +exportiereAlsPdf() File
+        +sendeTerminErinnerung(termin: Termin) Boolean
     }
 
-
-%% ===== NUTZER & KONTAKT (GENERALISIERUNG 1) =====
+%% ===== NUTZER & KONTAKT (ABSTRAKT + GENERALISIERUNG) =====
     class Nutzer {
         -String nutzerId
         -String name
@@ -19,29 +16,24 @@ classDiagram
         -Set~Fachgebiet~ fachgebiete
         +registrieren() Boolean
         +hatRolle(rolle: RollenTyp) Boolean
-        +berechneDurchschnitt() Double
     }
 
     class Benutzerkonto {
         -String kontoId
         -String passwortHash
         -Boolean istAktiv
-        -DateTime erstelltAm
         +anmelden() Boolean
-        +kontoLoeschen() void
     }
 
     class Kontaktangabe {
         <<abstract>>
         #Boolean istPrimaer
-        #Boolean verifiziert
         +validieren()* Boolean
     }
 
     class Telefonnummer {
         -String vorwahl
         -String rufnummer
-        -Boolean smsFaehig
         +validieren() Boolean
     }
 
@@ -51,90 +43,88 @@ classDiagram
     }
 
 %% ===== REPARATURANFRAGE & GERÄT =====
-class Reparaturanfrage {
--String anfrageId
--DateTime erstelltAm
--String problemBeschreibung
--List~String~ fehlerbilder
--AnfrageStatus status
-+helferZuweisen(helfer: Nutzer) void
-+statusAktualisieren(neu: AnfrageStatus) void
-}
-
-class Geraet {
--String geraetId
--Geraetekategorie kategorie
-}
-
-class Foto {
--String fotoId
--String dateiname
-}
-
-class Ersatzteilempfehlung {
--String empfehlungId
--String ersatzteilname
--String hersteller
--Double richtpreis
--Boolean istVorhanden
-+alsVorhandenMarkieren() void
-}
-
-%% ===== TERMINE (GENERALISIERUNG 2) =====
-    class Termin {
-- terminId : String
-- art : TerminArt
-- datum : Date
-- startzeit : Time
-- dauerMinuten : Integer
-- ort : String
-- status : TerminStatus
-- befund : String
-- sofortRepariert : Boolean
-- maxPlaetze : Integer
-+ buchen(anfrage: Reparaturanfrage) Boolean
-+ absagen() void
-}
-
-class TerminArt {
-<<enumeration>>
-DIAGNOSE
-REPARATUR
-CAFE_TERMIN
+    class Reparaturanfrage {
+        -String anfrageId
+        -DateTime erstelltAm
+        -String problemBeschreibung
+        -AnfrageStatus status
+        +helferZuweisen(helfer: Nutzer) void
     }
 
-class TerminStatus {
-<<enumeration>>
-FREI
-GEBUCHT
-ABGESCHLOSSEN
-ABGESAGT
-}
+    class Geraet {
+        -String geraetId
+        -Geraetekategorie kategorie
+    }
 
-Termin ..> TerminArt : hat Art
-Termin ..> TerminStatus : hat Status
+    class Foto {
+        -String fotoId
+        -String dateiname
+    }
 
-%% ===== VERERBUNG (GENERALISIERUNG) =====
-Kontaktangabe <|-- Telefonnummer
-Kontaktangabe <|-- EmailAdresse
+    class Ersatzteilempfehlung {
+        -String empfehlungId
+        -String ersatzteilname
+        -Double richtpreis
+        -Boolean istVorhanden
+    }
 
-%% ===== REALISIERUNG & NUTZUNG (INTERFACES) =====
+%% ===== TERMINE & BENACHRICHTIGUNG =====
+    class Termin {
+        -String terminId
+        -TerminArt art
+        -Date datum
+        -Time startzeit
+        -TerminStatus status
+        -String befund
+        -Boolean sofortRepariert
+        +buchen(anfrage: Reparaturanfrage) Boolean
+        +absagen() void
+    }
 
+    class Benachrichtigung {
+        -String nachrichtId
+        -String inhalt
+        -DateTime versandZeitpunkt
+        +sendeTerminErinnerung(termin: Termin) Boolean
+    }
 
-Nutzer ..> Exportierbar : nutzt
+    class TerminArt {
+        <<enumeration>>
+        DIAGNOSE
+        REPARATUR
+        CAFE_TERMIN
+    }
 
-%% ===== KOMPOSITIONEN & AGGREGATIONEN =====
-Nutzer "1" *--> "1" Benutzerkonto : besitzt
-Nutzer "1" *--> "1..*" Kontaktangabe : hat
+    class TerminStatus {
+        <<enumeration>>
+        FREI
+        GEBUCHT
+        ABGESCHLOSSEN
+        ABGESAGT
+    }
 
+%% ===== VERERBUNG =====
+    Kontaktangabe <|-- Telefonnummer
+    Kontaktangabe <|-- EmailAdresse
 
-Reparaturanfrage "1" *--> "0..*" Foto : dokumentiert durch
-Reparaturanfrage "1" *--> "0..*" Ersatzteilempfehlung : enthaelt
-Reparaturanfrage "1" *--> "0..2" Termin : terminiert ueber
+%% ===== INTERFACE: REALISIERUNG & NUTZUNG =====
+    IBenachrichtigungsdienst <|.. Benachrichtigung
+    Termin ..> IBenachrichtigungsdienst : nutzt
 
+%% ===== ENUMS =====
+    Termin ..> TerminArt
+    Termin ..> TerminStatus
+
+%% ===== KOMPOSITIONEN =====
+    Nutzer "1" *--> "1" Benutzerkonto : besitzt
+    Nutzer "1" *--> "1..*" Kontaktangabe : hat
+
+    Reparaturanfrage "1" *--> "0..*" Foto : dokumentiert durch
+    Reparaturanfrage "1" *--> "0..*" Ersatzteilempfehlung : enthaelt
+    Reparaturanfrage "1" *--> "0..2" Termin : terminiert ueber
 
 %% ===== ASSOZIATIONEN =====
-Nutzer "1" --> "0..*" Reparaturanfrage : erstellt
-Nutzer "0..1" --> "0..*" Reparaturanfrage : bearbeitet
-Nutzer "1" --> "0..*" Termin : hat Verfuegbarkeit
-Reparaturanfrage "0..*" --> "1" Geraet : betrifft
+    Nutzer "1" --> "0..*" Reparaturanfrage : erstellt
+    Nutzer "0..1" --> "0..*" Reparaturanfrage : bearbeitet
+    Nutzer "1" --> "0..*" Termin : hat Verfuegbarkeit
+    Reparaturanfrage "0..*" --> "1" Geraet : betrifft
