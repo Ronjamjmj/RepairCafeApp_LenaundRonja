@@ -1,6 +1,6 @@
-<mxfile host="drawio-plugin" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" modified="2026-12-01T16:23:38.273Z" version="22.1.22" etag="SLzUDKl5LyBONiOxpPpj" type="embed" pages="2">
+<mxfile host="drawio-plugin" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" modified="2026-12-02T11:02:46.747Z" version="22.1.22" etag="NYujfL2zCxf1WIw8O0Eh" type="embed" pages="2">
   <diagram id="2IdIo990x3P3K_6E7TM2" name="UML_Komponentendiagramm">
-    <mxGraphModel dx="815" dy="583" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1261" dy="887" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -253,17 +253,11 @@
         <mxCell id="kg8Ly2XnvlnuW6HEuQta-64" value="&lt;span style=&quot;caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; float: none; display: inline !important;&quot;&gt;&lt;font style=&quot;font-size: 12px;&quot; face=&quot;Helvetica&quot;&gt;Senden von Benachrichtigungen/&lt;br&gt;Erinnerungen&lt;/font&gt;&lt;/span&gt;" style="text;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="220" y="530" width="115" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="kg8Ly2XnvlnuW6HEuQta-67" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=halfCircle;endFill=0;endSize=6;strokeWidth=1;sketch=0;fontSize=12;curved=1;exitX=0.919;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="kg8Ly2XnvlnuW6HEuQta-7">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="765" y="155" as="sourcePoint" />
-            <mxPoint x="745" y="110" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="kg8Ly2XnvlnuW6HEuQta-68" value="" style="ellipse;whiteSpace=wrap;html=1;align=center;aspect=fixed;fillColor=none;strokeColor=none;resizable=0;perimeter=centerPerimeter;rotatable=0;allowArrows=0;points=[];outlineConnect=1;" vertex="1" parent="1">
           <mxGeometry x="740" y="150" width="10" height="10" as="geometry" />
         </mxCell>
         <mxCell id="kg8Ly2XnvlnuW6HEuQta-69" value="Speicher-, Lade- u. Aktualisierungsort für fachliche Daten" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
-          <mxGeometry x="770" y="140" width="60" height="30" as="geometry" />
+          <mxGeometry x="770" y="150" width="60" height="30" as="geometry" />
         </mxCell>
         <mxCell id="kg8Ly2XnvlnuW6HEuQta-71" value="Anlegen, Prüfen, Zuweisen und Aktualisieren von Reparaturanfragen, Geräten, Fotos und Ersatzteilempfehlungen&amp;nbsp;&amp;nbsp;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
           <mxGeometry x="530" y="670" width="60" height="30" as="geometry" />
