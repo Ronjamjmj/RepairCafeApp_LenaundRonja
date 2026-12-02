@@ -1,6 +1,6 @@
-<mxfile host="drawio-plugin" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" modified="2026-12-02T11:30:43.105Z" etag="5h6AIwq9cm8jONB9aPwI" version="22.1.22" type="embed" pages="2">
+<mxfile host="drawio-plugin" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" modified="2026-12-02T11:52:36.214Z" etag="i8E9qA7sqnBww7AJjivx" version="22.1.22" type="embed" pages="2">
   <diagram id="2IdIo990x3P3K_6E7TM2" name="UML_Komponentendiagramm">
-    <mxGraphModel dx="1944" dy="1157" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1838" dy="1157" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -111,7 +111,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="kg8Ly2XnvlnuW6HEuQta-20" value="«interface»&lt;br&gt;&lt;b&gt;Benachrichtigungsdienst&lt;/b&gt;" style="html=1;whiteSpace=wrap;" parent="1" vertex="1">
+        <mxCell id="kg8Ly2XnvlnuW6HEuQta-20" value="«interface»&lt;br&gt;&lt;b&gt;Benachrichtigungsdienst&lt;br&gt;get&lt;br&gt;&lt;/b&gt;" style="html=1;whiteSpace=wrap;" parent="1" vertex="1">
           <mxGeometry x="120" y="480" width="175" height="50" as="geometry" />
         </mxCell>
         <mxCell id="kg8Ly2XnvlnuW6HEuQta-24" value="" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.549;entryY=-0.06;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="Sl8E8vNQUBKNLKdhFhQW-6" target="kg8Ly2XnvlnuW6HEuQta-20" edge="1">
