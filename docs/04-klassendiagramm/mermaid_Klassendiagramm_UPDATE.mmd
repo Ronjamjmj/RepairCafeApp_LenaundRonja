@@ -4,7 +4,7 @@ classDiagram
 %% ===== INTERFACE (NUR DAS NÖTIGSTE) =====
     class IBenachrichtigungsdienst {
         <<interface>>
-        +sendeTerminErinnerung(termin: Termin) Boolean
+        +sendeTerminErinnerung(termin: Termin, ziel: Kontaktangabe) Boolean
     }
 
 %% ===== NUTZER & KONTAKT (ABSTRAKT + GENERALISIERUNG) =====
@@ -28,18 +28,22 @@ classDiagram
     class Kontaktangabe {
         <<abstract>>
         #Boolean istPrimaer
+        #Boolean benachrichtigungAktiv
         +validieren()* Boolean
+        +holeZieladresse()* String
     }
 
     class Telefonnummer {
         -String vorwahl
         -String rufnummer
         +validieren() Boolean
+        +holeZieladresse() String
     }
 
     class EmailAdresse {
         -String adresse
         +validieren() Boolean
+        +holeZieladresse() String
     }
 
 %% ===== REPARATURANFRAGE & GERÄT =====
@@ -85,7 +89,7 @@ classDiagram
         -String nachrichtId
         -String inhalt
         -DateTime versandZeitpunkt
-        +sendeTerminErinnerung(termin: Termin) Boolean
+        +sendeTerminErinnerung(termin: Termin, ziel: Kontaktangabe) Boolean
     }
 
     class TerminArt {
@@ -128,3 +132,4 @@ classDiagram
     Nutzer "0..1" --> "0..*" Reparaturanfrage : bearbeitet
     Nutzer "1" --> "0..*" Termin : hat Verfuegbarkeit
     Reparaturanfrage "0..*" --> "1" Geraet : betrifft
+    Benachrichtigung "0..*" --> "1" Kontaktangabe : sendet an
