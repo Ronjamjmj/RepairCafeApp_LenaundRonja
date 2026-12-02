@@ -1,6 +1,6 @@
-<mxfile host="drawio-plugin" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" modified="2026-12-02T11:22:45.000Z" version="22.1.22" etag="BSgoW__X7nWntPqcZtp7" type="embed" pages="2">
+<mxfile host="drawio-plugin" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" modified="2026-12-02T11:02:46.747Z" version="22.1.22" etag="NYujfL2zCxf1WIw8O0Eh" type="embed" pages="2">
   <diagram id="2IdIo990x3P3K_6E7TM2" name="UML_Komponentendiagramm">
-    <mxGraphModel dx="1252" dy="887" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1261" dy="887" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -257,7 +257,7 @@
           <mxGeometry x="740" y="150" width="10" height="10" as="geometry" />
         </mxCell>
         <mxCell id="kg8Ly2XnvlnuW6HEuQta-69" value="Speicher-, Lade- u. Aktualisierungsort für fachliche Daten" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
-          <mxGeometry x="750" y="365" width="60" height="30" as="geometry" />
+          <mxGeometry x="770" y="150" width="60" height="30" as="geometry" />
         </mxCell>
         <mxCell id="kg8Ly2XnvlnuW6HEuQta-71" value="Anlegen, Prüfen, Zuweisen und Aktualisieren von Reparaturanfragen, Geräten, Fotos und Ersatzteilempfehlungen&amp;nbsp;&amp;nbsp;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
           <mxGeometry x="530" y="670" width="60" height="30" as="geometry" />
@@ -339,50 +339,10 @@
     </mxGraphModel>
   </diagram>
   <diagram id="tHQTkWsAYHqiEaJH3_3P" name="UML_Aktivitätendiagramm">
-    <mxGraphModel dx="939" dy="665" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="815" dy="583" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="iGiFsluhJnrESIl2lOly-1" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;" vertex="1" parent="1">
-          <mxGeometry x="400" y="870" width="30" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="iGiFsluhJnrESIl2lOly-2" value="" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#ff0000;" vertex="1" parent="1">
-          <mxGeometry x="400" y="460" width="30" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="iGiFsluhJnrESIl2lOly-3" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;" edge="1" source="iGiFsluhJnrESIl2lOly-2" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="415" y="550" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="iGiFsluhJnrESIl2lOly-4" value="Activity" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;" vertex="1" parent="1">
-          <mxGeometry x="355" y="740" width="120" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="iGiFsluhJnrESIl2lOly-5" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;" edge="1" source="iGiFsluhJnrESIl2lOly-4" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="415" y="840" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="iGiFsluhJnrESIl2lOly-6" value="Condition" style="rhombus;whiteSpace=wrap;html=1;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;" vertex="1" parent="1">
-          <mxGeometry x="560" y="740" width="80" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="iGiFsluhJnrESIl2lOly-7" value="no" style="edgeStyle=orthogonalEdgeStyle;html=1;align=left;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;" edge="1" source="iGiFsluhJnrESIl2lOly-6" parent="1">
-          <mxGeometry x="-1" relative="1" as="geometry">
-            <mxPoint x="740" y="760" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="iGiFsluhJnrESIl2lOly-8" value="yes" style="edgeStyle=orthogonalEdgeStyle;html=1;align=left;verticalAlign=top;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;" edge="1" source="iGiFsluhJnrESIl2lOly-6" parent="1">
-          <mxGeometry x="-1" relative="1" as="geometry">
-            <mxPoint x="600" y="840" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="iGiFsluhJnrESIl2lOly-9" value="Activity" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;" vertex="1" parent="1">
-          <mxGeometry x="340" y="590" width="120" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="iGiFsluhJnrESIl2lOly-10" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;" edge="1" source="iGiFsluhJnrESIl2lOly-9" parent="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="400" y="690" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
