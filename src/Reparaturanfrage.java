@@ -11,6 +11,7 @@ public class Reparaturanfrage {
     private AnfrageStatus status;
     private final Nutzer ersteller;
     private Nutzer helfer;
+    private final Fachgebiet fachgebiet;
 
     public Reparaturanfrage(
             String anfrageId,
@@ -18,20 +19,47 @@ public class Reparaturanfrage {
             String problemBeschreibung,
             Nutzer ersteller,
             AnfrageStatus status) {
+        this(anfrageId, erstelltAm, problemBeschreibung, ersteller, status, Fachgebiet.ALLGEMEIN);
+    }
+
+    public Reparaturanfrage(
+            String anfrageId,
+            LocalDateTime erstelltAm,
+            String problemBeschreibung,
+            Nutzer ersteller,
+            AnfrageStatus status,
+            Fachgebiet fachgebiet) {
         this.anfrageId = Objects.requireNonNull(anfrageId);
         this.erstelltAm = Objects.requireNonNull(erstelltAm);
         this.problemBeschreibung = Objects.requireNonNull(problemBeschreibung);
         this.ersteller = Objects.requireNonNull(ersteller);
         this.fehlerbilder = new ArrayList<>();
         this.status = Objects.requireNonNull(status);
+        this.fachgebiet = Objects.requireNonNull(fachgebiet);
     }
 
-    protected void helferZuweisen(Nutzer helfer) {
+    public void helferZuweisen(Nutzer helfer) {
         this.helfer = Objects.requireNonNull(helfer);
     }
 
-    protected void statusAktualisieren(AnfrageStatus neu) {
+    public void statusAktualisieren(AnfrageStatus neu) {
         this.status = Objects.requireNonNull(neu);
+    }
+
+    public String getAnfrageId() {
+        return anfrageId;
+    }
+
+    public Fachgebiet getFachgebiet() {
+        return fachgebiet;
+    }
+
+    public AnfrageStatus getStatus() {
+        return status;
+    }
+
+    public Nutzer getHelfer() {
+        return helfer;
     }
 }
 

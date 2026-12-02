@@ -29,6 +29,14 @@ public class Nutzer {
         return rollen.contains(rolle);
     }
 
+    public Boolean hatFachgebiet(Fachgebiet fachgebiet) {
+        return fachgebiete.contains(fachgebiet);
+    }
+
+    public String getName() {
+        return name;
+    }
+
     public Double berechneDurchschnitt() {
         throw new UnsupportedOperationException("Noch nicht umgesetzt");
     }

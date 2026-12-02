@@ -10,20 +10,54 @@ public class Main {
         Nutzer jonas = new Nutzer(
                 "N-002", "Jonas Keller", "12345",
                 EnumSet.of(RollenTyp.HELFER), EnumSet.of(Fachgebiet.KÜCHENGERÄTE));
+        Nutzer martin = new Nutzer(
+                "N-003", "Martin Braun", "12345",
+                EnumSet.of(RollenTyp.HELFER), EnumSet.of(Fachgebiet.ALLGEMEIN));
 
         Reparaturanfrage anfrage1 = new Reparaturanfrage(
                 "A-001",
                 LocalDateTime.of(2026, 11, 25, 14, 0),
                 "Pumpt kein Wasser und macht laute Geräusche.",
                 sabine,
-                AnfrageStatus.OFFEN);
+                AnfrageStatus.OFFEN,
+                Fachgebiet.KÜCHENGERÄTE);
+
+        IAnfrageverwaltung anfrageverwaltung =
+                new Anfrageverwaltung(new Nutzerverwaltung());
 
         System.out.println("Helferrolle vorhanden: " + jonas.hatRolle(RollenTyp.HELFER));
         System.out.println("Nicht vorhandene Helferrolle: "
                 + sabine.hatRolle(RollenTyp.HILFESUCHENDE));
-        anfrage1.helferZuweisen(jonas);
-        System.out.println("Helferzuweisung für Anfrage A-001 ausgeführt.");
-        anfrage1.statusAktualisieren(AnfrageStatus.ZUGEWIESEN);
-        System.out.println("Status-Demo ausgeführt: " + AnfrageStatus.ZUGEWIESEN);
+        testeHauptfall(anfrageverwaltung, anfrage1, jonas);
+        testeFehlerfall(anfrageverwaltung, anfrage1, martin);
+    }
+
+    private static void testeHauptfall(
+            IAnfrageverwaltung anfrageverwaltung,
+            Reparaturanfrage anfrage,
+            Nutzer passenderHelfer) {
+        boolean zugewiesen = anfrageverwaltung.helferZuweisen(anfrage, passenderHelfer);
+        System.out.println("Hauptfall: Helferzuweisung erfolgreich: " + zugewiesen);
+        System.out.println("Status: " + anfrage.getStatus());
+        System.out.println("Zugewiesener Helfer: " + anfrage.getHelfer().getName());
+    }
+
+    private static void testeFehlerfall(
+            IAnfrageverwaltung anfrageverwaltung,
+            Reparaturanfrage anfrage,
+            Nutzer unpassenderHelfer) {
+        Reparaturanfrage neueAnfrage = new Reparaturanfrage(
+                "A-002",
+                LocalDateTime.of(2026, 11, 26, 15, 0),
+                "Ofen heizt nicht.",
+                new Nutzer("N-004", "Sabine Muster", "12345",
+                        Collections.emptySet(), Collections.emptySet()),
+                AnfrageStatus.OFFEN,
+                Fachgebiet.KÜCHENGERÄTE);
+
+        boolean zugewiesen = anfrageverwaltung.helferZuweisen(neueAnfrage, unpassenderHelfer);
+        System.out.println("Fehlerfall: Helferzuweisung erfolgreich: " + zugewiesen);
+        System.out.println("Status bleibt: " + neueAnfrage.getStatus());
+        System.out.println("Helfer bleibt leer: " + (neueAnfrage.getHelfer() == null));
     }
 }
