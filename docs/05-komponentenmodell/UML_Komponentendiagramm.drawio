@@ -1,4 +1,4 @@
-<mxfile host="drawio-plugin" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" modified="2026-12-04T15:07:32.757Z" etag="1RITz3jiIUE6aC8BjfRz" version="22.1.22" type="embed" pages="2">
+<mxfile host="drawio-plugin" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" modified="2026-12-04T15:38:04.771Z" etag="ObnjwGXq04_FXpC-eS7V" version="22.1.22" type="embed" pages="2">
   <diagram id="2IdIo990x3P3K_6E7TM2" name="UML_Komponentendiagramm">
     <mxGraphModel dx="1556" dy="665" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
@@ -216,7 +216,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="tHQTkWsAYHqiEaJH3_3P" name="UML_Aktivitätendiagramm">
-    <mxGraphModel dx="1239" dy="583" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1027" dy="583" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -539,9 +539,43 @@
         <mxCell id="seURJNxPZr6cEAYrwtGC-3" value="Technischer Leiter" style="swimlane;html=1;startSize=20;" vertex="1" parent="seURJNxPZr6cEAYrwtGC-1">
           <mxGeometry x="200" y="20" width="120" height="1100" as="geometry" />
         </mxCell>
+        <mxCell id="seURJNxPZr6cEAYrwtGC-21" value="Anfrage prüfen und Helfer auswählen&amp;nbsp;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;fontSize=10;" vertex="1" parent="seURJNxPZr6cEAYrwtGC-3">
+          <mxGeometry x="20" y="430" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="seURJNxPZr6cEAYrwtGC-23" value="Condition" style="rhombus;whiteSpace=wrap;html=1;fontColor=#000000;fillColor=#ffffc0;strokeColor=#ff0000;" vertex="1" parent="seURJNxPZr6cEAYrwtGC-3">
+          <mxGeometry x="25" y="511" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="seURJNxPZr6cEAYrwtGC-24" value="no" style="edgeStyle=orthogonalEdgeStyle;html=1;align=left;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;" edge="1" source="seURJNxPZr6cEAYrwtGC-23" parent="seURJNxPZr6cEAYrwtGC-3">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="205" y="531" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seURJNxPZr6cEAYrwtGC-25" value="yes" style="edgeStyle=orthogonalEdgeStyle;html=1;align=left;verticalAlign=top;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;" edge="1" source="seURJNxPZr6cEAYrwtGC-23" parent="seURJNxPZr6cEAYrwtGC-3">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="65" y="611" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="seURJNxPZr6cEAYrwtGC-4" value="Helfer" style="swimlane;html=1;startSize=20;" vertex="1" parent="seURJNxPZr6cEAYrwtGC-1">
           <mxGeometry x="320" y="20" width="120" height="1100" as="geometry">
             <mxRectangle x="240" y="20" width="40" height="1100" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seURJNxPZr6cEAYrwtGC-20" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="bmxMbnpwiBXalE2aqFgy-30">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="525" as="targetPoint" />
+            <mxPoint x="284.5" y="410" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="400" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seURJNxPZr6cEAYrwtGC-22" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;strokeColor=#ff0000;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="seURJNxPZr6cEAYrwtGC-21">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="445" y="590" as="targetPoint" />
+            <mxPoint x="330" y="535" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="445" y="590" />
+            </Array>
           </mxGeometry>
         </mxCell>
       </root>
