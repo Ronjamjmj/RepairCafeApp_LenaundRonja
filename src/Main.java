@@ -40,8 +40,16 @@ public class Main {
             IAnfrageverwaltung anfrageverwaltung,
             Reparaturanfrage anfrage,
             Nutzer passenderHelfer) {
-        boolean zugewiesen = anfrageverwaltung.helferZuweisen(anfrage, passenderHelfer);
-        System.out.println("Hauptfall: Helferzuweisung erfolgreich: " + zugewiesen);
+        Zuweisungsergebnis ergebnis =
+                anfrageverwaltung.helferZuweisen(anfrage, passenderHelfer);
+        pruefe(ergebnis == Zuweisungsergebnis.ERFOLGREICH,
+                "Hauptfall liefert erfolgreiches Ergebnis");
+        pruefe(anfrage.getStatus() == AnfrageStatus.ZUGEWIESEN,
+                "Hauptfall setzt den Status auf ZUGEWIESEN");
+        pruefe(anfrage.getHelfer() == passenderHelfer,
+                "Hauptfall weist den ausgewählten Helfer zu");
+
+        System.out.println("Hauptfall: " + ergebnis);
         System.out.println("Status: " + anfrage.getStatus());
         System.out.println("Zugewiesener Helfer: " + anfrage.getHelfer().getName());
     }
@@ -58,9 +66,25 @@ public class Main {
                 AnfrageStatus.OFFEN,
                 Fachgebiet.KUECHENGERAETE);
 
-        boolean zugewiesen = anfrageverwaltung.helferZuweisen(neueAnfrage, unpassenderHelfer);
-        System.out.println("Fehlerfall: Helferzuweisung erfolgreich: " + zugewiesen);
+        Zuweisungsergebnis ergebnis =
+                anfrageverwaltung.helferZuweisen(neueAnfrage, unpassenderHelfer);
+        pruefe(ergebnis == Zuweisungsergebnis.KEIN_GEEIGNETER_HELFER,
+                "Alternativfall erkennt fehlende passende Qualifikation");
+        pruefe(neueAnfrage.getStatus() == AnfrageStatus.OFFEN,
+                "Alternativfall lässt den Status unverändert");
+        pruefe(neueAnfrage.getHelfer() == null,
+                "Alternativfall weist keinen Helfer zu");
+
+        System.out.println("Alternativfall: " + ergebnis);
         System.out.println("Status bleibt: " + neueAnfrage.getStatus());
         System.out.println("Helfer bleibt leer: " + (neueAnfrage.getHelfer() == null));
+        System.out.println("Kontaktverweis (Simulation): Bitte wenden Sie sich an "
+                + "einen professionellen Reparaturbetrieb oder den Hersteller.");
+    }
+
+    private static void pruefe(boolean bedingung, String erwartung) {
+        if (!bedingung) {
+            throw new AssertionError("Test fehlgeschlagen: " + erwartung);
+        }
     }
 }

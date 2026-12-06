@@ -1,4 +1,5 @@
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 public class Nutzer {
@@ -14,11 +15,11 @@ public class Nutzer {
             String postleitzahl,
             Set<RollenTyp> rollen,
             Set<Fachgebiet> fachgebiete) {
-        this.nutzerId = nutzerId;
-        this.name = name;
-        this.postleitzahl = postleitzahl;
-        this.rollen = new HashSet<>(rollen);
-        this.fachgebiete = new HashSet<>(fachgebiete);
+        this.nutzerId = Objects.requireNonNull(nutzerId);
+        this.name = Objects.requireNonNull(name);
+        this.postleitzahl = Objects.requireNonNull(postleitzahl);
+        this.rollen = new HashSet<>(Objects.requireNonNull(rollen));
+        this.fachgebiete = new HashSet<>(Objects.requireNonNull(fachgebiete));
     }
 
     public boolean registrieren() {

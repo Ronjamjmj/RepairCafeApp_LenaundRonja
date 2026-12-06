@@ -1,6 +1,7 @@
 import java.util.Objects;
 
-public class Nutzerverwaltung {
+public class Nutzerverwaltung implements INutzerverwaltung {
+    @Override
     public boolean istGeeigneterHelfer(Nutzer nutzer, Fachgebiet fachgebiet) {
         Objects.requireNonNull(nutzer);
         Objects.requireNonNull(fachgebiet);

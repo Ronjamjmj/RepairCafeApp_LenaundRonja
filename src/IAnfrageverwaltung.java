@@ -1,3 +1,3 @@
 public interface IAnfrageverwaltung {
-    boolean helferZuweisen(Reparaturanfrage anfrage, Nutzer helfer);
+    Zuweisungsergebnis helferZuweisen(Reparaturanfrage anfrage, Nutzer helfer);
 }
