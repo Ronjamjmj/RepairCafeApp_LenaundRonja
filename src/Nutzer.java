@@ -21,15 +21,15 @@ public class Nutzer {
         this.fachgebiete = new HashSet<>(fachgebiete);
     }
 
-    public Boolean registrieren() {
+    public boolean registrieren() {
         throw new UnsupportedOperationException("Noch nicht umgesetzt");
     }
 
-    public Boolean hatRolle(RollenTyp rolle) {
+    public boolean hatRolle(RollenTyp rolle) {
         return rollen.contains(rolle);
     }
 
-    public Boolean hatFachgebiet(Fachgebiet fachgebiet) {
+    public boolean hatFachgebiet(Fachgebiet fachgebiet) {
         return fachgebiete.contains(fachgebiet);
     }
 
@@ -37,19 +37,15 @@ public class Nutzer {
         return name;
     }
 
-    public Double berechneDurchschnitt() {
+    public String getNutzerId() {
+        return nutzerId;
+    }
+
+    public String getPostleitzahl() {
+        return postleitzahl;
+    }
+
+    public double berechneDurchschnitt() {
         throw new UnsupportedOperationException("Noch nicht umgesetzt");
     }
-}
-
-// Vorläufige, ausdrücklich gewählte Demo-Werte.
-enum RollenTyp {
-    HELFER,
-    HILFESUCHENDE
-}
-
-// Vorläufige, ausdrücklich gewählte Demo-Werte.
-enum Fachgebiet {
-    ALLGEMEIN,
-    KÜCHENGERÄTE
 }

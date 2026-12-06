@@ -4,12 +4,16 @@ import java.util.EnumSet;
 
 public class Main {
     public static void main(String[] args) {
+        if (args.length > 0) {
+            System.out.println("Startargumente: " + String.join(", ", args));
+        }
+
         Nutzer sabine = new Nutzer(
                 "N-001", "Sabine Weber", "12345",
                 Collections.emptySet(), Collections.emptySet());
         Nutzer jonas = new Nutzer(
                 "N-002", "Jonas Keller", "12345",
-                EnumSet.of(RollenTyp.HELFER), EnumSet.of(Fachgebiet.KÜCHENGERÄTE));
+                EnumSet.of(RollenTyp.HELFER), EnumSet.of(Fachgebiet.KUECHENGERAETE));
         Nutzer martin = new Nutzer(
                 "N-003", "Martin Braun", "12345",
                 EnumSet.of(RollenTyp.HELFER), EnumSet.of(Fachgebiet.ALLGEMEIN));
@@ -20,7 +24,7 @@ public class Main {
                 "Pumpt kein Wasser und macht laute Geräusche.",
                 sabine,
                 AnfrageStatus.OFFEN,
-                Fachgebiet.KÜCHENGERÄTE);
+                Fachgebiet.KUECHENGERAETE);
 
         IAnfrageverwaltung anfrageverwaltung =
                 new Anfrageverwaltung(new Nutzerverwaltung());
@@ -29,7 +33,7 @@ public class Main {
         System.out.println("Nicht vorhandene Helferrolle: "
                 + sabine.hatRolle(RollenTyp.HILFESUCHENDE));
         testeHauptfall(anfrageverwaltung, anfrage1, jonas);
-        testeFehlerfall(anfrageverwaltung, anfrage1, martin);
+        testeFehlerfall(anfrageverwaltung, martin);
     }
 
     private static void testeHauptfall(
@@ -44,7 +48,6 @@ public class Main {
 
     private static void testeFehlerfall(
             IAnfrageverwaltung anfrageverwaltung,
-            Reparaturanfrage anfrage,
             Nutzer unpassenderHelfer) {
         Reparaturanfrage neueAnfrage = new Reparaturanfrage(
                 "A-002",
@@ -53,7 +56,7 @@ public class Main {
                 new Nutzer("N-004", "Sabine Muster", "12345",
                         Collections.emptySet(), Collections.emptySet()),
                 AnfrageStatus.OFFEN,
-                Fachgebiet.KÜCHENGERÄTE);
+                Fachgebiet.KUECHENGERAETE);
 
         boolean zugewiesen = anfrageverwaltung.helferZuweisen(neueAnfrage, unpassenderHelfer);
         System.out.println("Fehlerfall: Helferzuweisung erfolgreich: " + zugewiesen);
