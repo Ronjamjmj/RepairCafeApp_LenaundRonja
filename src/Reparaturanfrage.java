@@ -62,10 +62,3 @@ public class Reparaturanfrage {
         return helfer;
     }
 }
-
-// Vorläufige, ausdrücklich gewählte Demo-Werte.
-enum AnfrageStatus {
-    NEU,
-    OFFEN,
-    ZUGEWIESEN
-}
