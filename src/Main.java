@@ -34,6 +34,7 @@ public class Main {
                 + sabine.hatRolle(RollenTyp.HILFESUCHENDE));
         testeHauptfall(anfrageverwaltung, anfrage1, jonas);
         testeFehlerfall(anfrageverwaltung, martin);
+        testeDiagnoseterminBuchen(anfrage1, jonas);
     }
 
     private static void testeHauptfall(
@@ -80,6 +81,47 @@ public class Main {
         System.out.println("Helfer bleibt leer: " + (neueAnfrage.getHelfer() == null));
         System.out.println("Kontaktverweis (Simulation): Bitte wenden Sie sich an "
                 + "einen professionellen Reparaturbetrieb oder den Hersteller.");
+    }
+
+    private static void testeDiagnoseterminBuchen(
+            Reparaturanfrage anfrage,
+            Nutzer zugewiesenerHelfer) {
+        Terminverwaltung terminverwaltung = new Terminverwaltung();
+        LocalDateTime gewaehlterZeitpunkt = LocalDateTime.of(2026, 12, 12, 10, 0);
+        LocalDateTime weitererZeitpunkt = LocalDateTime.of(2026, 12, 12, 11, 0);
+        terminverwaltung.terminEintragen(
+                new Diagnosetermin(zugewiesenerHelfer, gewaehlterZeitpunkt));
+        terminverwaltung.terminEintragen(
+                new Diagnosetermin(zugewiesenerHelfer, weitererZeitpunkt));
+
+        System.out.println("Freie Diagnosetermine: "
+                + terminverwaltung.freieTermineFuer(anfrage));
+        Terminbuchungsergebnis ergebnis =
+                terminverwaltung.bucheDiagnosetermin(anfrage, gewaehlterZeitpunkt);
+        pruefe(ergebnis == Terminbuchungsergebnis.ERFOLGREICH,
+                "Buchung eines freien Diagnosetermins gelingt");
+        pruefe(terminverwaltung.termineImKalender(zugewiesenerHelfer).size() == 1,
+                "Gebuchter Diagnosetermin steht im Helferkalender");
+        System.out.println("Buchungsbestätigung (Konsolensimulation): "
+                + ergebnis + " – " + gewaehlterZeitpunkt);
+
+        Reparaturanfrage zweiteAnfrage = new Reparaturanfrage(
+                "A-003",
+                LocalDateTime.of(2026, 12, 9, 12, 0),
+                "Kaffeemaschine heizt nicht.",
+                new Nutzer("N-005", "Testperson", "12345",
+                        Collections.emptySet(), Collections.emptySet()),
+                AnfrageStatus.OFFEN,
+                anfrage.getFachgebiet());
+        zweiteAnfrage.helferZuweisen(zugewiesenerHelfer);
+
+        Terminbuchungsergebnis konflikt =
+                terminverwaltung.bucheDiagnosetermin(zweiteAnfrage, gewaehlterZeitpunkt);
+        pruefe(konflikt == Terminbuchungsergebnis.TERMIN_NICHT_MEHR_FREI,
+                "Bereits gebuchter Diagnosetermin kann nicht doppelt gebucht werden");
+        System.out.println("Konfliktmeldung: Dieser Termin ist leider nicht mehr frei.");
+        System.out.println("Aktualisierte freie Termine: "
+                + terminverwaltung.freieTermineFuer(zweiteAnfrage));
     }
 
     private static void pruefe(boolean bedingung, String erwartung) {
