@@ -8,5 +8,14 @@ Aufgabe 3
 
 2. Vergleich Aktivitätsdiagramm .png und .puml
 .png: 
+
+
+
+
 .puml:
+
+
+
+
+
 3. Vergleichsprotokoll
