@@ -1,0 +1,66 @@
+# Übung 7 – Agile Planung und Klick-Prototyp, WS 2026/27
+
+Software Engineering 1 · Prof. Dr. Sebastian Dünnebeil · Hochschule München
+
+Sie planen die Weiterentwicklung Ihrer Fallstudie (Fundbüro-Anwendung, Verleih-Plattform oder Repair Café) auf Grundlage Ihrer Anforderungen und Ihrer Java-Anwendung. In dieser Übung planen Sie Sprints und Releases und implementieren einen Klick-Prototypen.
+
+**Bearbeiten Sie Aufgaben 1 und 2 ohne KI.** In Aufgabe 3 darf Copilot die Oberfläche technisch und gestalterisch umsetzen. Die fachliche Auswahl und Bewertung liegen beim Team.
+
+Übernehmen Sie die Lehrvorlage in Ihrem bestehenden Team-Repository gemäß der [Git-Anleitung](git-teamarbeit.md#vor-jeder-übung-vorlage-übernehmen-und-branch-anlegen).
+
+## Aufgabe 1 – Product Backlog erstellen und ersten Sprint planen
+
+In der agilen Entwicklung ist es ein zentrales Anliegen, Nutzern frühzeitig funktionsfähige Software zur Verfügung zu stellen und aus dem Feedback zu lernen.
+
+1. Leiten Sie aus Ihren User Stories Backlog-Items ab. Geben Sie jedem Item eine ID und verweisen Sie darin auf die zugehörigen Story- und Anforderungs-IDs in `docs/01-anforderungen/`.
+2. Ordnen Sie die offenen Items nach Nutzen und Abhängigkeiten. Schätzen Sie den relativen Restaufwand der Items für die ersten Sprints in Story Points. Wählen Sie ein gut verstandenes Item als Vergleich, etwa mit 2 Punkten, und schätzen Sie die anderen relativ dazu (z. B. mit 1, 2, 3, 5 oder 8 Punkten). Teilen Sie zu große Items in kleinere, für sich nutzbare Teile. Weiter entfernte Items können zunächst grob bleiben.
+3. Formulieren Sie ein **Sprint-Ziel** für die erste Woche. Wählen Sie nur so viel Arbeit, wie Sie zu zweit in der verfügbaren Zeit und mit dem begrenzten KI-Budget voraussichtlich umsetzen und testen können. Notieren Sie Ihre Annahmen.
+
+Halten Sie im **Sprint Backlog** das Sprint-Ziel, die ausgewählten Item-IDs und die Schritte für Implementierung, Integration und Tests fest. Nutzen Sie die zugehörigen Stories und Akzeptanzkriterien und ergänzen Sie fehlende Kriterien bei Bedarf selbst.
+
+Vereinbaren und dokumentieren Sie dort eine gemeinsame **Definition of Done** für alle Inkremente, etwa lauffähig integriert, Akzeptanzkriterien nachweislich erfüllt und im Team-Repository gesichert. Nur Arbeit, die diese Kriterien erfüllt, gehört zum nutzbaren Produktinkrement.
+
+## Aufgabe 2 – Erstellen Sie einen Release Plan
+
+Planen Sie auf Grundlage Ihres Product Backlogs, der Priorisierung und der Story Points die weitere Entwicklung Ihrer Anwendung.
+
+1. Übernehmen Sie Sprint 1 aus Ihrem Sprint Backlog. Ordnen Sie die weiteren Items für die geplanten Releases einwöchigen Sprints zu. Nutzen Sie dieselben Annahmen zur Arbeitszeit und zum KI-Budget. Die Story Points aus Sprint 1 geben Ihnen einen vorläufigen Richtwert, den Sie nach dem ersten umgesetzten Sprint überprüfen können.
+2. Planen Sie mindestens zwei Releases (`R1`, `R2`), jeweils mit einem konkreten Nutzen für die Anwender. Wählen Sie für `R1` ein durchgängiges Szenario, z. B. Verleih eines Werkzeugs. Für `R2` genügt eine grobe Planung. Halten Sie je Release den voraussichtlichen Sprint der Bereitstellung, die neu hinzukommenden Items und die dafür relevanten, bereits nutzbaren Funktionen fest. Verweisen Sie mit den Item-IDs auf das Product Backlog. Dort stehen die Verweise auf die Anforderungen.
+
+Ein Release kann fertige Arbeit aus mehreren Sprints bündeln. Ein nutzbares Inkrement kann auch früher bereitgestellt werden. Passen Sie die Planung später an den tatsächlichen Fortschritt und an Nutzerfeedback an. Sie sollten mindestens ein `R2` bis zum Semesterende planen!
+
+## Aufgabe 3 – HTML-Klick-Prototyp für R1 erstellen
+
+Legen Sie im Team fest, mit welchen Ansichten und Interaktionen Sie das gewählte Szenario zeigen und welche User Stories und Akzeptanzkriterien dafür relevant sind. Der Prototyp simuliert diesen Ablauf mit Beispieldaten für frühes Nutzerfeedback. Ein Produktinkrement entsteht durch nutzbare, integrierte und nach der Definition of Done geprüfte Umsetzung in Ihrer Anwendung.
+
+### Mit Copilot starten
+
+Starten Sie im IDE-Terminal Ihres Team-Repositorys `copilot`. Ersetzen Sie die Angaben in eckigen Klammern durch Ihre Auswahl und passen Sie bei Bedarf die Dateinamen an. Mit `@` und **Tab** können Sie Dateipfade auswählen.
+
+```text
+Erstelle einen einfachen HTML-Klick-Prototypen für R1 aus @docs/07-agile-planung/release-plan.md.
+Nutze nur die R1-Items aus @docs/07-agile-planung/product-backlog.md und unsere Stories
+und Akzeptanzkriterien aus [@Dateipfade und relevante IDs oder Abschnitte].
+Zeige [unseren gewählten Ablauf] mit klickbarer Navigation und simulierten Interaktionen
+mit Beispieldaten. Ergänze keine fachlichen Regeln oder Funktionen.
+
+Schreibe nur in prototype/. prototype/index.html muss direkt im Browser laufen.
+Nutze HTML, CSS und bei Bedarf einfaches JavaScript, ohne Frameworks, npm, Build-Werkzeuge,
+externe Dienste, Datenbank oder Java-Backend. Fehlen fachliche Angaben, frage kurz nach.
+```
+
+Öffnen Sie `prototype/index.html` per Doppelklick im Browser und spielen Sie den Ablauf durch. Prüfen Sie im Team, ob er zu Ihrer Auswahl passt und verständlich ist. Halten Sie mindestens eine Erkenntnis- oder Verbesserungsidee fest.
+
+## Abgabe
+
+Legen Sie die Ergebnisdateien im Team-Repository an. Für die Planung genügen einfache Tabellen und Stichpunkte. Die Dateinamen unter `docs/` sind Empfehlungen.
+
+```text
+docs/07-agile-planung/
+  product-backlog.md
+  sprint-backlog.md       # mit Definition of Done
+  release-plan.md
+  prototyp-reflexion.md
+prototype/
+  index.html
+```

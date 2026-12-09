@@ -1,6 +1,6 @@
 # Git-Teamarbeit – von der Lehrvorlage zum Team-Repository
 
-Diese Anleitung übernimmt die Einrichtung aus dem [Git-Zusatzblatt zu Übung 4](Git_Anlage_Übungsblatt4_SWE1_2627.pdf) und ergänzt die Zusammenarbeit und spätere Kursaktualisierungen. Arbeiten Sie zu zweit. Führen Sie Befehle im **normalen Terminal Ihrer IDE** (VS Code oder IntelliJ), im Repository-Ordner aus, nicht im Copilot-Dialog. Die Beispiele verwenden den Branch `main`.
+Diese Anleitung führt von der einmaligen Einrichtung über die Arbeit zu zweit bis zur Übernahme späterer Kursaktualisierungen. Führen Sie Befehle im **normalen Terminal Ihrer IDE** (VS Code oder IntelliJ) im Repository-Ordner aus, nicht im Copilot-Dialog. Die Beispiele verwenden den Branch `main`.
 
 ## Begriffe und Ziele
 
@@ -21,7 +21,7 @@ Ein Remote ist eine benannte Repository-Adresse. Nach der Einrichtung gilt auf b
 - `origin` → Ihr eigenes Team-Repository: dorthin pushen Sie.
 - `vorlage` → `https://github.com/HMFK07/Uebung3_SWE1.git`: von dort holen Sie Kursaktualisierungen.
 
-Pushen Sie **ausschließlich zu `origin`**, nachdem Sie dessen Adresse geprüft haben. Der Kurs pflegt `AGENTS.md`, `.github/`, `.agents/skills/`, `kurs/` und die portable IntelliJ-Konfiguration (`SWE1.iml`, `.idea/modules.xml`, `.run/Main.run.xml`). Ihre Ergebnisse liegen in `docs/` und später `src/`. Ausgangsvisionen unter `docs/` sind einmaliges Startmaterial. Kopieren Sie bei Kursaktualisierungen keine Verzeichnisse pauschal über Ihre Ergebnisse.
+Pushen Sie **ausschließlich zu `origin`**, nachdem Sie dessen Adresse geprüft haben. Der Kurs pflegt `README.md`, `AGENTS.md`, `.github/`, `.agents/skills/`, `kurs/` und die portable IntelliJ-Konfiguration (`SWE1.iml`, `.idea/modules.xml`, `.run/Main.run.xml`). Ihre Ergebnisse liegen in `docs/`, `src/` und `prototype/`. Ausgangsvisionen unter `docs/` sind einmaliges Startmaterial. Für Übung 7 liefert die Lehrvorlage unter `docs/07-agile-planung/` und `prototype/` nur leere `.gitkeep`-Dateien. Die Ergebnisdateien legt Ihr Team an und pflegt sie auch nach späteren Kursaktualisierungen selbst. Kopieren Sie bei Kursaktualisierungen keine Verzeichnisse pauschal über Ihre Ergebnisse.
 
 ## Einmalige Einrichtung
 
@@ -152,7 +152,7 @@ git fetch origin
 git switch --track origin/uebung-04-team
 ```
 
-Diese Erstellung gilt für einen **neuen** Branch. Existiert er lokal schon, verwenden Sie `git switch uebung-04-team` und anschließend `git pull --ff-only origin uebung-04-team`. Für Übung 5 und 6 ersetzen Sie in den Branch-Befehlen `uebung-04-team` durch `uebung-05-team` bzw. `uebung-06-team`. `-u` beziehungsweise `--track` verbindet den lokalen Übungsbranch mit dem Teamziel.
+Diese Erstellung gilt für einen **neuen** Branch. Existiert er lokal schon, verwenden Sie `git switch uebung-04-team` und anschließend `git pull --ff-only origin uebung-04-team`. Für die Übungen 5 bis 7 ersetzen Sie in den Branch-Befehlen `uebung-04-team` durch `uebung-05-team`, `uebung-06-team` bzw. `uebung-07-team`. `-u` beziehungsweise `--track` verbindet den lokalen Übungsbranch mit dem Teamziel.
 
 ## Während der Übung: gemeinsamer Branch, abwechselnde Bearbeitung
 
@@ -199,7 +199,7 @@ Bewahren Sie das eigenständig erstellte Soll-Diagramm für den Vergleich auf. D
 
 1. Prüfen Sie auf GitHub im **Team-Repository**, dass alle Arbeit auf dem Übungsbranch liegt. Erstellen Sie einen Pull Request mit Ziel (`base`) `main` und Ihrem gemeinsamen Übungsbranch als Quelle (`compare`).
 2. Beschreiben Sie kurz den Ausschnitt und Ihre tatsächlichen Prüfungen. Fordern Sie das andere Teammitglied zum Review auf. Prüfen Sie gemeinsam die Änderungen und die Commit-Liste. Kontrollieren Sie anhand der Anleitung zur jeweiligen Übung, ob die Stände getrennt erkennbar bleiben.
-3. Das andere Mitglied prüft vor dem Merge in Übung 4 das PNG, die Passung des Codes und die Ausführbarkeit. In Übung 5 prüft es beide Diagramme und das Reviewdokument. In Übung 6 prüft es den Java-Ablauf mit seinen Tests, das dazugehörige Ist-Modell und den Soll-Ist-Vergleich. Erklären Sie sich das Ergebnis ohne KI. Korrekturen erfolgen auf dem Übungsbranch und werden erneut geprüft.
+3. Das andere Mitglied prüft vor dem Merge in Übung 4 das PNG, die Passung des Codes und die Ausführbarkeit. In Übung 5 prüft es beide Diagramme und das Reviewdokument. In Übung 6 prüft es den Java-Ablauf mit seinen Tests, das dazugehörige Ist-Modell und den Soll-Ist-Vergleich. In Übung 7 prüft es die Zuordnung der Items zu `R1` und spielt den [Klick-Prototypen](uebung-07.md#mit-copilot-starten) im Browser durch. Erklären Sie sich das Ergebnis ohne KI. Korrekturen erfolgen auf dem Übungsbranch und werden erneut geprüft.
 4. Führen Sie den geprüften PR auf GitHub zusammen. Verwenden Sie **Create a merge commit**, damit die getrennten Commits erhalten bleiben. **Kein Squash-Merge.** Ist diese Merge-Art nicht verfügbar oder gibt es Konflikte, holen Sie technische Hilfe statt die Trennung aufzugeben.
 5. Beide Personen aktualisieren bei sauberem Arbeitsbaum ihren lokalen Stand:
 

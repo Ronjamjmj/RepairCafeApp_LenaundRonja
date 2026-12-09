@@ -1,8 +1,6 @@
 # Übung 4 – Klassendiagramm und Java, WS 2026/27
 
-Grundlage ist das aktuelle [Übungsblatt 4](Übungsblatt4_SWE1_2627.pdf), Aufgaben 1–5. Für die Git-Schritte gelten das [Git-Zusatzblatt](Git_Anlage_Übungsblatt4_SWE1_2627.pdf) und die ergänzte [Anleitung zur Git-Teamarbeit](git-teamarbeit.md). Die Freigaben aus [Übung 3](uebung-03.md) bleiben unverändert. Die Aufgaben gelten für Fundbüro, Verleih-Plattform und Repair-Café.
-
-**Aktualisierte Durchführung:** Für die Java-Aufgabe gilt ergänzend zum PDF der folgende iterative Ablauf. Zwei bis drei Klassen sind eine Einstiegsempfehlung statt einer festen Obergrenze. Eine erste testbare Demo darf ausdrücklich gewählte Vereinfachungen und markierte Lücken enthalten. Sie wird nach Test und Review schrittweise vervollständigt. Ein separates Ist-Diagramm kann später aus dem geprüften Code abgeleitet werden. Das verlinkte PDF enthält noch die ursprüngliche engere Durchführung; die Änderungen sind hier ausdrücklich freigegeben.
+Die Aufgaben gelten für Fundbüro, Verleih-Plattform und Repair-Café. Verwenden Sie die [Anleitung zur Git-Teamarbeit](git-teamarbeit.md). Die Freigaben aus [Übung 3](uebung-03.md) bleiben unverändert.
 
 ## 1. Teamstand vorbereiten
 
@@ -26,7 +24,7 @@ Exportieren Sie das detaillierte Diagramm aus Ihrem Modellierungswerkzeug nach:
 
 `docs/04-klassendiagramm/klassendiagramm.png`
 
-Prüfen Sie selbst, dass sich das PNG öffnen lässt und Klassennamen, Attribute, Methoden, Beziehungsnamen und Multiplizitäten vollständig lesbar sind. Schneiden Sie Werkzeugleisten und große leere Ränder ab; vermeiden Sie unnötig große Bilder. Bewahren Sie auch die erste Fassung und Ihre Begründung im Modellordner auf.
+Prüfen Sie selbst, dass sich das PNG öffnen lässt, Ihrem Diagramm entspricht und Klassennamen, Attribute, Methoden, Beziehungsnamen und Multiplizitäten vollständig lesbar sind. Schneiden Sie Werkzeugleisten und große leere Ränder ab. Vermeiden Sie unnötig große Bilder. Bewahren Sie auch die erste Fassung und Ihre Begründung im Modellordner auf.
 
 Erstellen Sie **selbst einen Modellierungs-Commit auf dem Übungsbranch**, bevor Sie Copilot einsetzen. Beispiel im normalen IDE-Terminal:
 
