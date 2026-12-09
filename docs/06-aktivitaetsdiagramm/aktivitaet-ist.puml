@@ -1,20 +1,19 @@
 @startuml
 title Diagnosetermin buchen - Ist-Ablauf
 
-|Main.java - Testcode|
 start
-:Terminverwaltung erzeugen;
-:Zwei Testtermine fuer den\nbereits zugewiesenen Helfer eintragen;
 
-|Terminverwaltung - Fachlogik|
-:Je Termin auf null pruefen;
-if (Termin null?) then (ja)
-  :NullPointerException;
+:Terminverwaltung erzeugen;
+:Zwei Termine fuer den\nbereits zugewiesenen Helfer eintragen;
+
+:Pruefen, ob jeder Terminwert vorhanden ist;
+if (Terminwert fehlt?) then (ja)
+  :Fehler: Terminwert fehlt;
   stop
 else (nein)
 endif
 :Vorhandene Eintraege durchsuchen;
-while (Weitere Eintraege und\nkein Duplikat?) is (ja)
+while (Weitere Eintraege?) is (ja)
   if (Helfer-Referenz und Zeitpunkt gleich?) then (ja)
     :Duplikat merken;
   else (nein)
@@ -22,25 +21,22 @@ while (Weitere Eintraege und\nkein Duplikat?) is (ja)
   endif
 endwhile (nein)
 if (Duplikat gefunden?) then (ja)
-  :IllegalArgumentException;
+  :Fehler: Termin ist bereits eingetragen;
   stop
 else (nein)
-  :Termin(e) speichern;
+  :Termine speichern;
 endif
 
-|Main.java - Testcode|
 :Freie Termine fuer die Anfrage abfragen;
-
-|Terminverwaltung - Fachlogik|
-:Anfrage auf null pruefen;
-if (Anfrage null?) then (ja)
-  :NullPointerException;
+:Pruefen, ob die Anfrage vorhanden ist;
+if (Anfrage fehlt?) then (ja)
+  :Fehler: Anfrage fehlt;
   stop
 else (nein)
 endif
 :Zugewiesenen Helfer lesen;
 if (Kein Helfer gesetzt?) then (ja)
-  :IllegalStateException;
+  :Fehler: Der Anfrage ist noch kein Helfer zugewiesen;
   stop
 else (nein)
 endif
@@ -54,27 +50,26 @@ while (Weitere Termine?) is (ja)
 endwhile (nein)
 :Unveraenderliche Liste zurueckgeben;
 
-|Main.java - Testcode|
 :Freie Termine ausgeben;
 :Buchung fuer gewaehlten Zeitpunkt aufrufen;
 
-|Terminverwaltung - Fachlogik|
-:Zeitpunkt und Anfrage auf null pruefen;
-if (Einer der Werte null?) then (ja)
-  :NullPointerException;
+:Pruefen, ob Zeitpunkt und Anfrage vorhanden sind;
+if (Zeitpunkt oder Anfrage fehlt?) then (ja)
+  :Fehler: Zeitpunkt oder Anfrage fehlt;
   stop
 else (nein)
 endif
 :Zugewiesenen Helfer lesen;
 if (Kein Helfer gesetzt?) then (ja)
-  :IllegalStateException;
+  :Fehler: Der Anfrage ist noch kein Helfer zugewiesen;
   stop
 else (nein)
 endif
 :Passenden Termin suchen;
-while (Weitere Eintraege und\nkein Treffer?) is (ja)
+while (Weitere Eintraege?) is (ja)
   if (Helfer-Referenz und Zeitpunkt gleich?) then (ja)
     :Treffer merken;
+    break
   else (nein)
     :Naechsten Eintrag pruefen;
   endif
@@ -90,18 +85,17 @@ else (nein)
   endif
 endif
 
-|Main.java - Testcode|
 if (Buchung erfolgreich und Kalender\nenthaelt genau einen Termin?) then (ja)
-  :Buchungsbestaetigung ausgeben\n(Konsolensimulation);
+  :Bestaetigung ausgeben\n(Konsolensimulation);
 else (nein)
-  :AssertionError;
+  :Testabbruch: erwartetes Ergebnis fehlt;
   stop
 endif
+note right: Keine echte Bestaetigung per UI oder Benachrichtigung implementiert.
+
 :Zweite Testanfrage mit Helfer erzeugen;
 :Denselben Zeitpunkt erneut buchen;
-
-|Terminverwaltung - Fachlogik|
-:Buchungspruefungen und Terminsuche\nwie beim ersten Aufruf;
+:Buchungspruefungen und Terminsuche wiederholen;
 if (Kein passender Eintrag?) then (ja)
   :TERMIN_NICHT_VERFUEGBAR zurueckgeben;
 else (nein)
@@ -113,19 +107,16 @@ else (nein)
   endif
 endif
 
-|Main.java - Testcode|
 if (Ergebnis TERMIN_NICHT_MEHR_FREI?) then (ja)
   :Konfliktmeldung ausgeben\n(Konsolensimulation);
 else (nein)
-  :AssertionError;
+  :Testabbruch: Konfliktergebnis fehlt;
   stop
 endif
 :Freie Termine erneut abfragen und ausgeben;
-
-|Terminverwaltung - Fachlogik|
 :Anfrage und Helfer pruefen;
 :Termine durchlaufen und freie\nTermine dieses Helfers sammeln;
 :Unveraenderliche Liste zurueckgeben;
-note right: TERMIN_NICHT_VERFUEGBAR sowie Null- und fehlender-Helfer-Fehler sind implementiert, werden im Main-Test aber nicht ausgeloest. Bestaetigung und Konfliktmeldung sind Konsolensimulationen. Helferzuweisung ist Voraussetzung und nicht Teil dieses Ablaufs.
+
 stop
 @enduml
