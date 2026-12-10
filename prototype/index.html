@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repair Café – Diagnosetermin</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20332c;
+      --muted: #64746d;
+      --green: #23734f;
+      --green-dark: #18563a;
+      --green-pale: #e9f4ed;
+      --line: #dce5df;
+      --surface: #fff;
+      --background: #f5f8f5;
+      --warning: #8a4d10;
+      --warning-pale: #fff3df;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--background);
+      color: var(--ink);
+    }
+
+    button { font: inherit; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px max(24px, calc((100% - 1040px) / 2));
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--green-dark);
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .demo-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      width: min(100% - 32px, 760px);
+      margin: 42px auto 64px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 5vw, 36px);
+      letter-spacing: -.04em;
+    }
+
+    .intro {
+      margin: 10px 0 26px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .steps {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps button {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .steps button[aria-current="step"] {
+      border-color: var(--green);
+      color: var(--green-dark);
+      box-shadow: inset 0 0 0 1px var(--green);
+      font-weight: 700;
+    }
+
+    .steps button:disabled {
+      cursor: default;
+      opacity: .65;
+    }
+
+    .step-number {
+      display: inline-grid;
+      width: 24px;
+      height: 24px;
+      margin-right: 5px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .card {
+      padding: clamp(20px, 5vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 8px 26px rgb(32 51 44 / 5%);
+    }
+
+    .card h2 {
+      margin: 0 0 7px;
+      font-size: 22px;
+      letter-spacing: -.025em;
+    }
+
+    .card-copy {
+      margin: 0 0 22px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .request {
+      margin: 20px 0;
+      padding: 17px;
+      border-radius: 13px;
+      background: var(--background);
+    }
+
+    .request-label {
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .request strong { font-size: 17px; }
+
+    .helper {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 20px 0 24px;
+    }
+
+    .avatar {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: #e9edf8;
+      color: #384875;
+      font-weight: 750;
+    }
+
+    .helper-name { font-weight: 700; }
+    .rating { margin-top: 3px; color: var(--muted); font-size: 14px; }
+    .rating span { color: #a76c09; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .button {
+      min-height: 46px;
+      padding: 11px 17px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: var(--green);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .button:hover { background: var(--green-dark); }
+    .button:disabled { cursor: not-allowed; opacity: .5; }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .button.secondary:hover { background: var(--background); }
+
+    .dates {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .date-group h3 {
+      margin: 0 0 9px;
+      font-size: 15px;
+    }
+
+    .time-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .time-option {
+      min-width: 96px;
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .time-option:hover { border-color: var(--green); }
+
+    .time-option[aria-pressed="true"] {
+      border-color: var(--green);
+      background: var(--green-pale);
+      color: var(--green-dark);
+      box-shadow: inset 0 0 0 1px var(--green);
+    }
+
+    .notice {
+      margin: 0 0 18px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: var(--warning-pale);
+      color: var(--warning);
+      line-height: 1.45;
+    }
+
+    .success-mark {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 17px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .calendar-entry {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-top: 21px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .calendar-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--green-pale);
+      font-size: 19px;
+    }
+
+    .calendar-entry small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+
+    [hidden] { display: none !important; }
+
+    :focus-visible {
+      outline: 3px solid #78b994;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 540px) {
+      .topbar { padding: 14px 16px; }
+      .demo-label { max-width: 120px; text-align: right; }
+      main { margin-top: 28px; }
+      .steps { gap: 5px; }
+      .steps button { padding: 9px 7px; font-size: 12px; }
+      .step-number { width: 21px; height: 21px; margin-right: 2px; }
+      .actions .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"><img src="logo.png" alt=""></span> Repairfee</div>
+    <span class="demo-label">Klick-Prototyp · Beispieldaten</span>
+  </header>
+
+  <main>
+    <p class="eyebrow">Deine Reparaturanfrage</p>
+    <h1>Diagnosetermin buchen</h1>
+    <p class="intro">Wähle einen freien Termin bei der Helferin, die deiner Anfrage zugewiesen wurde.</p>
+
+    <nav aria-label="Buchungsschritte">
+      <ol class="steps">
+        <li><button type="button" data-step="0" aria-current="step"><span class="step-number">1</span> Übersicht</button></li>
+        <li><button type="button" data-step="1" disabled><span class="step-number">2</span> Termin wählen</button></li>
+        <li><button type="button" data-step="2" disabled><span class="step-number">3</span> Bestätigung</button></li>
+      </ol>
+    </nav>
+
+    <section class="card" data-screen="0">
+      <h2>Deine Anfrage ist zugewiesen</h2>
+      <p class="card-copy">Hier siehst du die Beispieldaten für den nächsten Schritt.</p>
+      <div class="request">
+        <p class="request-label">Gerät und Problem</p>
+        <strong>Toaster heizt nicht</strong>
+      </div>
+      <div class="helper">
+        <div class="avatar" aria-hidden="true">MF</div>
+        <div>
+          <div class="helper-name">Mara Fischer</div>
+          <div class="rating"><span aria-label="Bewertung">★★★★★</span> 4,8</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="button" type="button" id="show-slots">Freie Termine ansehen</button>
+      </div>
+    </section>
+
+    <section class="card" data-screen="1" hidden>
+      <h2>Wähle einen freien Termin</h2>
+      <p class="card-copy">Termine bei Mara Fischer · Beispieldaten</p>
+      <p class="notice" id="conflict-notice" role="alert" hidden>
+        Dieser Termin ist leider nicht mehr frei. Die Termine wurden aktualisiert. Bitte wähle einen anderen.
+      </p>
+      <div class="dates" id="date-options" aria-label="Freie Termine"></div>
+      <div class="actions">
+        <button class="button" type="button" id="book-slot" disabled>Termin buchen</button>
+        <button class="button secondary" type="button" id="simulate-conflict" disabled>
+          Ausgewählten Termin als vergeben simulieren
+        </button>
+        <button class="button secondary" type="button" id="back-to-overview">Zur Übersicht</button>
+      </div>
+    </section>
+
+    <section class="card" data-screen="2" hidden aria-live="polite">
+      <div class="success-mark" aria-hidden="true">✓</div>
+      <h2>Dein Termin ist gebucht</h2>
+      <p class="card-copy">Die Buchung wurde bestätigt.</p>
+      <div class="calendar-entry">
+        <span class="calendar-icon" aria-hidden="true">▦</span>
+        <div>
+          <strong id="confirmation-time"></strong>
+          <small>Diagnosetermin · Toaster heizt nicht · Mara Fischer</small>
+          <small>Termin im Kalender der Helferin</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const appointments = [
+      { date: "Dienstag, 12. Januar 2027", time: "10:00 Uhr" },
+      { date: "Dienstag, 12. Januar 2027", time: "14:30 Uhr" },
+      { date: "Donnerstag, 14. Januar 2027", time: "09:30 Uhr" },
+      { date: "Freitag, 15. Januar 2027", time: "11:00 Uhr" }
+    ];
+
+    const screens = [...document.querySelectorAll("[data-screen]")];
+    const stepButtons = [...document.querySelectorAll("[data-step]")];
+    const slotsContainer = document.querySelector("#date-options");
+    const bookButton = document.querySelector("#book-slot");
+    const conflictButton = document.querySelector("#simulate-conflict");
+    const conflictNotice = document.querySelector("#conflict-notice");
+    const unavailable = new Set();
+    let furthestStep = 0;
+    let selectedAppointment = null;
+    let bookedAppointment = null;
+
+    function showStep(step) {
+      furthestStep = Math.max(furthestStep, step);
+      screens.forEach((screen, index) => {
+        screen.hidden = index !== step;
+      });
+      stepButtons.forEach((button, index) => {
+        button.disabled = index > furthestStep || (bookedAppointment && index !== 2);
+        if (index === step) {
+          button.setAttribute("aria-current", "step");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function renderAppointments() {
+      slotsContainer.replaceChildren();
+      const available = appointments.filter((appointment) => !unavailable.has(appointment.time + appointment.date));
+      const grouped = new Map();
+      available.forEach((appointment) => {
+        if (!grouped.has(appointment.date)) grouped.set(appointment.date, []);
+        grouped.get(appointment.date).push(appointment);
+      });
+
+      grouped.forEach((items, date) => {
+        const group = document.createElement("section");
+        group.className = "date-group";
+        const heading = document.createElement("h3");
+        heading.textContent = date;
+        const options = document.createElement("div");
+        options.className = "time-options";
+
+        items.forEach((appointment) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "time-option";
+          button.textContent = appointment.time;
+          button.setAttribute("aria-pressed", String(selectedAppointment === appointment));
+          button.addEventListener("click", () => {
+            selectedAppointment = appointment;
+            conflictNotice.hidden = true;
+            renderAppointments();
+          });
+          options.append(button);
+        });
+
+        group.append(heading, options);
+        slotsContainer.append(group);
+      });
+
+      if (available.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "card-copy";
+        empty.textContent = "Zurzeit werden keine freien Termine angezeigt.";
+        slotsContainer.append(empty);
+      }
+
+      bookButton.disabled = !selectedAppointment || bookedAppointment !== null;
+      conflictButton.disabled = !selectedAppointment || bookedAppointment !== null;
+    }
+
+    stepButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const step = Number(button.dataset.step);
+        if (step === 1) renderAppointments();
+        showStep(step);
+      });
+    });
+
+    document.querySelector("#show-slots").addEventListener("click", () => {
+      conflictNotice.hidden = true;
+      renderAppointments();
+      showStep(1);
+    });
+
+    document.querySelector("#back-to-overview").addEventListener("click", () => showStep(0));
+    bookButton.addEventListener("click", () => {
+      if (!selectedAppointment) return;
+      bookedAppointment = selectedAppointment;
+      unavailable.add(bookedAppointment.time + bookedAppointment.date);
+      selectedAppointment = null;
+      document.querySelector("#confirmation-time").textContent =
+        `${bookedAppointment.date} · ${bookedAppointment.time}`;
+      renderAppointments();
+      showStep(2);
+    });
+
+    conflictButton.addEventListener("click", () => {
+      if (!selectedAppointment) return;
+      unavailable.add(selectedAppointment.time + selectedAppointment.date);
+      selectedAppointment = null;
+      conflictNotice.hidden = false;
+      renderAppointments();
+    });
+
+    renderAppointments();
+  </script>
+</body>
+</html>
