@@ -30,13 +30,13 @@
 
 ## 3. Implementierungsprotokoll (Soll-Umsetzung)
 
-| Arbeitspaket | Release-Feature | Ziel im Soll-Ablauf | Konkrete Umsetzungsschritte |
-| :--- | :--- | :--- | :--- |
-| **AP-1: Auswahl & paralleles Laden** | Terminauswahl öffnen und paralleles Laden (Freie Termine & Helferprofil) | `Terminauswahl öffnen` -> `Freie Termine abrufen` + `Helferprofil abrufen` | Einstiegspunkt für die Terminauswahl schaffen; freie Termine und Helferprofil parallel laden und auf fehlende Anfrage/fehlenden Helfer validieren. |
-| **AP-2: Übersicht aufbauen & anzeigen** | Terminübersicht erstellen und anzeigen | `Terminübersicht erstellen` -> `Terminübersicht anzeigen` | Geladene Pins (`Freie Termine`, `Helferprofil`) zu einer Terminübersicht zusammenführen und in der Oberfläche darstellen. |
-| **AP-3: Konfliktprüfung & Buchung** | Konfliktprüfung und Buchung (Diagnosetermin buchen inkl. Rücksprung bei „Termin vergeben“) | `Termin auswählen` -> `[Termin vergeben]` / `[Termin frei]` -> `Diagnosetermin buchen` | Vor dem Speichern atomar prüfen, ob der gewählte Slot noch frei ist. Bei Belegung `Meldung „Termin vergeben“ anzeigen` und zurück zur Auswahl führen; sonst buchen. |
-| **AP-4: Kopplung & Bestätigung** | Statuskopplung Reparaturanfrage (Diagnosetermin vereinbart); Echte UI- und Benachrichtigungsbestätigung (statt Konsolensimulation) | `Reparaturanfrage [Diagnosetermin vereinbart]` -> `Bestätigung anzeigen` | Status der Reparaturanfrage auf `Diagnosetermin vereinbart` aktualisieren und echte UI-/Benachrichtigungsbestätigung anstelle der Konsolensimulation ausgeben. |
-| **AP-5: Test- und Diagrammbereinigung** | Bereinigung Testschritte und Angleichung PlantUML-Soll-Diagramm | Saubere Trennung von Fachlogik und Tests | Test-spezifische Schritte (`Testabbruch`, zweite Testanfrage) aus dem Produktiv-Ablauf trennen und das PlantUML-Diagramm auf den Soll-Stand angleichen. |
+| Arbeitspaket | Release-Feature | Ziel im Soll-Ablauf | Konkrete Umsetzungsschritte | Release | Priorität | Status | Verantwortlich |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **AP-1: Auswahl & paralleles Laden** | Terminauswahl öffnen und paralleles Laden (Freie Termine & Helferprofil) | `Terminauswahl öffnen` -> `Freie Termine abrufen` + `Helferprofil abrufen` | Einstiegspunkt für die Terminauswahl schaffen; freie Termine und Helferprofil parallel laden und auf fehlende Anfrage/fehlenden Helfer validieren. | Release 1.0 | Hoch | In Arbeit | Backend / Frontend |
+| **AP-2: Übersicht aufbauen & anzeigen** | Terminübersicht erstellen und anzeigen | `Terminübersicht erstellen` -> `Terminübersicht anzeigen` | Geladene Pins (`Freie Termine`, `Helferprofil`) zu einer Terminübersicht zusammenführen und in der Oberfläche darstellen. | Release 1.0 | Hoch | In Arbeit | Frontend |
+| **AP-3: Konfliktprüfung & Buchung** | Konfliktprüfung und Buchung (Diagnosetermin buchen inkl. Rücksprung bei „Termin vergeben“) | `Termin auswählen` -> `[Termin vergeben]` / `[Termin frei]` -> `Diagnosetermin buchen` | Vor dem Speichern atomar prüfen, ob der gewählte Slot noch frei ist. Bei Belegung `Meldung „Termin vergeben“ anzeigen` und zurück zur Auswahl führen; sonst buchen. | Release 1.0 | Hoch | Offen | Backend |
+| **AP-4: Kopplung & Bestätigung** | Statuskopplung Reparaturanfrage (Diagnosetermin vereinbart); Echte UI- und Benachrichtigungsbestätigung (statt Konsolensimulation) | `Reparaturanfrage [Diagnosetermin vereinbart]` -> `Bestätigung anzeigen` | Status der Reparaturanfrage auf `Diagnosetermin vereinbart` aktualisieren und echte UI-/Benachrichtigungsbestätigung anstelle der Konsolensimulation ausgeben. | Release 1.0 / 1.1 | Mittel / Hoch | Offen | Backend / Frontend |
+| **AP-5: Test- und Diagrammbereinigung** | Bereinigung Testschritte und Angleichung PlantUML-Soll-Diagramm | Saubere Trennung von Fachlogik und Tests | Test-spezifische Schritte (`Testabbruch`, zweite Testanfrage) aus dem Produktiv-Ablauf trennen und das PlantUML-Diagramm auf den Soll-Stand angleichen. | Release 1.1 | Mittel | Offen | QA / Architektur |
 
 ---
 
