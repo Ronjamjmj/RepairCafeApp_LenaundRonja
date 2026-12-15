@@ -11,3 +11,13 @@
 | 3 | PB-03 | Konfliktprüfung und Buchung (Diagnosetermin buchen inkl. Rücksprung bei „Termin vergeben“) | US3; Szenario Sabine (Kap. 2); UC-02 (Schritt 6), UC-05; F-030, ReqMOB-N030, ReqMOB-N110; FE-3; R1 (`Terminvergabe`) | **AK-030-1 / AK-030-2 / AK-030-4:** Keine Doppelbuchung bei parallelem Zugriff (2 Testgeräte); bei vergebenem Termin erscheint „Dieser Termin ist leider nicht mehr frei“ mit aktualisierter Liste; bei Verbindungsabbruch (Flugmodus) bleibt Auswahl erhalten („Erneut versuchen“). | 8 | PB-01, PB-02 | Release 1.0 | Hoch | Offen | Backend |
 | 4 | PB-04 | Statuskopplung Reparaturanfrage (Diagnosetermin vereinbart); Echte UI- und Benachrichtigungsbestätigung (statt Konsolensimulation) | US3, US4; Szenario Sabine (Kap. 2–3); UC-02 (Nachbedingung, Schritt 6 & 12), UC-05, UC-07; F-030, F-100, F-140, ReqMOB-N060; FE-3, FE-6; R1, R3 | **AK-030-1 / AK-100-1 / AK-100-3 / AK-100-4:** Buchungsbestätigung erscheint innerhalb von 60 s in der App und im Kalender des Helfers (F-140); Status der Reparaturanfrage wechselt auf „Diagnosetermin vereinbart“; optionale SMS-Erinnerung 24 h vor Termin (≥ 99 % Zustellung innerhalb 10 min, Retry nach 5/15 min). | 5 | PB-03 | Release 1.0 / 1.1 | Mittel / Hoch | Offen | Backend / Frontend |
 | 5 | PB-05 | Bereinigung Testschritte und Erstellung eines neuen angeglichenen PlantUML-Soll-Diagramm | Übung 5 Reviewprotokoll (R1–R3); UC-02, UC-05; F-030, F-140, ReqMOB-N080 | **Review- & QS-Prüfnachweis:** Bereinigte Testfälle ohne Konsolensimulations-Artefakte; PlantUML-Soll-Diagramm bildet Schnittstellen (`Terminvergabe`, `Benachrichtigungsversand`, `Persistenz`) gemäß R1–R3 konsistent ab; Review-Abnahme durch QA & Architektur. | 3 | PB-03 | Release 1.1 | Mittel | Offen | QA / Architektur |
+
+## Sprintplanung
+
+## Definition of Done (DoD)
+- Alle Akzeptanzkriterien (AK) sind erfüllt und durch Tests nachweislich abgenommen.
+- Code ist in der Versionsverwaltung (Git) integriert, kompiliert fehlerfrei und besteht alle Unit-Tests.
+- Code ist dokumentiert (JavaDoc, UML-Diagramme) und entspricht den Coding Guidelines.
+- Code ist in der Testumgebung deployt und erfolgreich getestet (Integrationstest, Systemtest, Usability-Test).
+- Alle Änderungen sind im Änderungsprotokoll dokumentiert und die Dokumentation ist auf dem aktuellen Stand.
+- Alle relevanten Stakeholder haben die Änderungen abgenommen und die Freigabe erteilt.
