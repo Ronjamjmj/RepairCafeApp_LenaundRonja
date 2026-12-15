@@ -1,4 +1,4 @@
-# Releaseplanung: Diagnosetermin buchen (Repair-Café-App)
+# Releaseplanung: Repair-Café-App
 
 ## 1. Zeitplan
 
