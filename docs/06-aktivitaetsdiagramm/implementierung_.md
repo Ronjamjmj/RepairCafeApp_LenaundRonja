@@ -40,7 +40,7 @@
 
 ---
 
-## 4. Offene Klärungspunkte vor der Umsetzung
-1. **Zuständigkeit der Konfliktprüfung:** Soll die Prüfung `[Termin frei]` vs. `[Termin vergeben]` erst beim Klick auf buchen (`Diagnosetermin buchen`) oder bereits beim Öffnen/Aktualisieren der Übersicht greifen?
-2. **Art der Bestätigung:** Welche konkrete Ausgabe wird für `Bestätigung anzeigen` erwartet (UI-Ansicht, E-Mail/Push-Benachrichtigung oder beides)?
-3. **Verhältnis zum Ist-Diagramm:** Sollen die bestehenden PlantUML-Diagramme durch ein aktualisiertes Soll-Diagramm ersetzt oder als getrennte Ist-/Soll-Artefakte gepflegt werden?
+## 4. Geklärte Fragen
+1. **Zuständigkeit der Konfliktprüfung:** Die Übersicht wird beim Öffnen bzw. Aktualisieren geprüft. Beim Klick auf `Diagnosetermin buchen` wird die Verfügbarkeit verbindlich erneut geprüft.
+2. **Art der Bestätigung:** `Bestätigung anzeigen` umfasst beides: eine UI-Ansicht und eine E-Mail-/Push-Benachrichtigung.
+3. **Verhältnis zum Ist-Diagramm:** Die PlantUML-Diagramme werden als getrennte Ist- und Soll-Artefakte gepflegt.
