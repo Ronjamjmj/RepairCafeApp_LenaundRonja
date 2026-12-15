@@ -1,14 +1,15 @@
 # Vergleichs- und Implementierungsprotokoll: Diagnosetermin buchen
 
 ## 1. Ausgangslage und Vergleichsgegenstand
-* **Ist-Ablauf (PlantUML-Aktivitätsdiagramme):** Ist eine Visulaisierung des Codesneigt den aktuellen technischen Ablauf rund um `Terminverwaltung`, Terminprüfung auf fehlende Werte (`Terminwert fehlt?`), Duplikatprüfung (`Helfer-Referenz und Zeitpunkt gleich?`), Suche nach freien Terminen (`Alle Termine durchlaufen`, `Termin frei und Helfer-Referenz identisch?`) sowie Buchungsversuche inklusive Meldungen  (`Konfliktmeldung ausgeben`, `Bestaetigung ausgeben`) und Testabbrüchen.
-* **Soll-Ablauf (Pin-Notation):** Ist nur ein Modell (unabhängig vom Code) eigt den Ablauf mit klaren Ein- und Ausgangspins an Aktivitäten und Objekten:
+* **Ist-Ablauf (PlantUML-Aktivitätsdiagramme):** Ist eine Visualisierung des Codes zeigt den aktuellen technischen Ablauf rund um `Terminverwaltung`, Terminprüfung auf fehlende Werte (`Terminwert fehlt?`), Duplikatprüfung (`Helfer-Referenz und Zeitpunkt gleich?`), Suche nach freien Terminen (`Alle Termine durchlaufen`, `Termin frei und Helfer-Referenz identisch?`) sowie Buchungsversuche inklusive Meldungen  (`Konfliktmeldung ausgeben`, `Bestaetigung ausgeben`) und Testabbrüchen.
+* **Soll-Ablauf (Pin-Notation):** Ist nur ein Modell (unabhängig vom Code) eigentlichen den Ablauf mit klaren Ein- und Ausgangspins an Aktivitäten und Objekten:
   1. `Terminauswahl öffnen`
   2. Paralleler Abruf (`Fork` / `Join`) von `Freie Termine abrufen` (Pin: `Freie Termine`) und `Helferprofil abrufen` (Pin: `Helferprofil`)
   3. `Terminübersicht erstellen` (Pin: `Terminübersicht`) -> `Terminübersicht anzeigen`
   4. `Termin auswählen` -> Entscheidung `[Termin vergeben]` vs. `[Termin frei]`
   5. Bei `[Termin vergeben]`: `Meldung „Termin vergeben“ anzeigen` und Rücksprung vor `Terminauswahl öffnen`
   6. Bei `[Termin frei]`: `Diagnosetermin buchen` -> Übergang an `Reparaturanfrage [Diagnosetermin vereinbart]` -> `Bestätigung anzeigen` -> Endknoten
+
 
 ---
 
