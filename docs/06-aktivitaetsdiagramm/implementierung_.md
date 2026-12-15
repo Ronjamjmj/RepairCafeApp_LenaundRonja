@@ -1,15 +1,14 @@
 # Vergleichs- und Implementierungsprotokoll: Diagnosetermin buchen
 
 ## 1. Ausgangslage und Vergleichsgegenstand
-* **Ist-Ablauf (PlantUML-Aktivitätsdiagramme):** Ist eine Visualisierung des Codes zeigt den aktuellen technischen Ablauf rund um `Terminverwaltung`, Terminprüfung auf fehlende Werte (`Terminwert fehlt?`), Duplikatprüfung (`Helfer-Referenz und Zeitpunkt gleich?`), Suche nach freien Terminen (`Alle Termine durchlaufen`, `Termin frei und Helfer-Referenz identisch?`) sowie Buchungsversuche inklusive Meldungen  (`Konfliktmeldung ausgeben`, `Bestaetigung ausgeben`) und Testabbrüchen.
-* **Soll-Ablauf (Pin-Notation):** Ist nur ein Modell (unabhängig vom Code) eigentlichen den Ablauf mit klaren Ein- und Ausgangspins an Aktivitäten und Objekten:
+* **Ist-Ablauf (PlantUML-Aktivitätsdiagramme):** Ist eine Visulaisierung des Codesneigt den aktuellen technischen Ablauf rund um `Terminverwaltung`, Terminprüfung auf fehlende Werte (`Terminwert fehlt?`), Duplikatprüfung (`Helfer-Referenz und Zeitpunkt gleich?`), Suche nach freien Terminen (`Alle Termine durchlaufen`, `Termin frei und Helfer-Referenz identisch?`) sowie Buchungsversuche inklusive Meldungen  (`Konfliktmeldung ausgeben`, `Bestaetigung ausgeben`) und Testabbrüchen.
+* **Soll-Ablauf (Pin-Notation):** Ist nur ein Modell (unabhängig vom Code) eigt den Ablauf mit klaren Ein- und Ausgangspins an Aktivitäten und Objekten:
   1. `Terminauswahl öffnen`
   2. Paralleler Abruf (`Fork` / `Join`) von `Freie Termine abrufen` (Pin: `Freie Termine`) und `Helferprofil abrufen` (Pin: `Helferprofil`)
   3. `Terminübersicht erstellen` (Pin: `Terminübersicht`) -> `Terminübersicht anzeigen`
   4. `Termin auswählen` -> Entscheidung `[Termin vergeben]` vs. `[Termin frei]`
   5. Bei `[Termin vergeben]`: `Meldung „Termin vergeben“ anzeigen` und Rücksprung vor `Terminauswahl öffnen`
   6. Bei `[Termin frei]`: `Diagnosetermin buchen` -> Übergang an `Reparaturanfrage [Diagnosetermin vereinbart]` -> `Bestätigung anzeigen` -> Endknoten
-
 
 ---
 
@@ -31,13 +30,13 @@
 
 ## 3. Implementierungsprotokoll (Soll-Umsetzung)
 
-| Arbeitspaket | Ziel im Soll-Ablauf | Konkrete Umsetzungsschritte | Status / Hinweis |
+| Arbeitspaket | Release-Feature | Ziel im Soll-Ablauf | Konkrete Umsetzungsschritte |
 | :--- | :--- | :--- | :--- |
-| **AP-1: Auswahl & paralleles Laden** | `Terminauswahl öffnen` -> `Freie Termine abrufen` + `Helferprofil abrufen` | Einstiegspunkt für die Terminauswahl schaffen; freie Termine und Helferprofil parallel laden und auf fehlende Anfrage/fehlenden Helfer validieren. | Offen |
-| **AP-2: Übersicht aufbauen & anzeigen** | `Terminübersicht erstellen` -> `Terminübersicht anzeigen` | Geladene Pins (`Freie Termine`, `Helferprofil`) zu einer Terminübersicht zusammenführen und in der Oberfläche darstellen. | Offen |
-| **AP-3: Konfliktprüfung & Buchung** | `Termin auswählen` -> `[Termin vergeben]` / `[Termin frei]` -> `Diagnosetermin buchen` | Vor dem Speichern atomar prüfen, ob der gewählte Slot noch frei ist. Bei Belegung `Meldung „Termin vergeben“ anzeigen` und zurück zur Auswahl führen; sonst buchen. | Offen |
-| **AP-4: Kopplung & Bestätigung** | `Reparaturanfrage [Diagnosetermin vereinbart]` -> `Bestätigung anzeigen` | Status der Reparaturanfrage auf `Diagnosetermin vereinbart` aktualisieren und echte UI-/Benachrichtigungsbestätigung anstelle der Konsolensimulation ausgeben. | Offen |
-| **AP-5: Test- und Diagrammbereinigung** | Saubere Trennung von Fachlogik und Tests | Test-spezifische Schritte (`Testabbruch`, zweite Testanfrage) aus dem Produktiv-Ablauf trennen und das PlantUML-Diagramm auf den Soll-Stand angleichen. | Offen |
+| **AP-1: Auswahl & paralleles Laden** | Terminauswahl öffnen und paralleles Laden (Freie Termine & Helferprofil) | `Terminauswahl öffnen` -> `Freie Termine abrufen` + `Helferprofil abrufen` | Einstiegspunkt für die Terminauswahl schaffen; freie Termine und Helferprofil parallel laden und auf fehlende Anfrage/fehlenden Helfer validieren. |
+| **AP-2: Übersicht aufbauen & anzeigen** | Terminübersicht erstellen und anzeigen | `Terminübersicht erstellen` -> `Terminübersicht anzeigen` | Geladene Pins (`Freie Termine`, `Helferprofil`) zu einer Terminübersicht zusammenführen und in der Oberfläche darstellen. |
+| **AP-3: Konfliktprüfung & Buchung** | Konfliktprüfung und Buchung (Diagnosetermin buchen inkl. Rücksprung bei „Termin vergeben“) | `Termin auswählen` -> `[Termin vergeben]` / `[Termin frei]` -> `Diagnosetermin buchen` | Vor dem Speichern atomar prüfen, ob der gewählte Slot noch frei ist. Bei Belegung `Meldung „Termin vergeben“ anzeigen` und zurück zur Auswahl führen; sonst buchen. |
+| **AP-4: Kopplung & Bestätigung** | Statuskopplung Reparaturanfrage (Diagnosetermin vereinbart); Echte UI- und Benachrichtigungsbestätigung (statt Konsolensimulation) | `Reparaturanfrage [Diagnosetermin vereinbart]` -> `Bestätigung anzeigen` | Status der Reparaturanfrage auf `Diagnosetermin vereinbart` aktualisieren und echte UI-/Benachrichtigungsbestätigung anstelle der Konsolensimulation ausgeben. |
+| **AP-5: Test- und Diagrammbereinigung** | Bereinigung Testschritte und Angleichung PlantUML-Soll-Diagramm | Saubere Trennung von Fachlogik und Tests | Test-spezifische Schritte (`Testabbruch`, zweite Testanfrage) aus dem Produktiv-Ablauf trennen und das PlantUML-Diagramm auf den Soll-Stand angleichen. |
 
 ---
 
