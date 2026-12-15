@@ -36,3 +36,26 @@ Jedes Release-Inkrement wird vor dem Go-live verbindlich gegen die **Definition 
   * **Performance (`ReqMOB-N030`):** Terminansicht lädt bei 200 gleichzeitigen Nutzern (4G) in ≤ 2 s (95. Perzentil); Ladeanzeige ab > 1 s (`AK-N030-2`).
   * **Barrierefreiheit & Usability (`ReqMOB-N010`, `ReqMOB-N020`):** Lesbar bei 200 % Schriftgröße (Kontrast ≥ 4,5:1); ≥ 4 von 5 Testpersonen (65+) schließen die Buchung ohne Hilfe ab (`AK-N020-1` bis `4`).
   * **Datenschutz & Testabdeckung (`ReqMOB-N040`, `ReqMOB-N050`, `ReqMOB-N080`):** EU-Datenhaltung, rollenbasierter Schutz der Telefonnummer und ≥ 80 % Backend-Testabdeckung.| Produkt / Frontend |
+
+---
+
+## 4. Risiken und Abhängigkeiten
+
+### Risiken
+
+| Risiko | Betrifft | Auswirkung | Maßnahme | Verantwortlich |
+| :--- | :--- | :--- | :--- | :--- |
+| **Race Condition bei gleichzeitiger Buchung** (`AK-030-2`) | PB-03 (Sprint 1) | Hoch | Atomares Locking/Verfügbarkeitsprüfung in `Terminverwaltung` (`R1`) direkt beim Speichern; Rücksprung mit Meldung „Dieser Termin ist leider nicht mehr frei“ und Neuladen der Liste. | Backend |
+| **Ungeklärte SMS-/E-Mail-Regeln bei fehlender Telefonnummer** (Offener Punkt zu `F-010` / `F-100` / `AK-100-4`) | PB-04 (Release 1.1) | Mittel | Fachliche Klärung im Team vor Beginn von Release 1.1; Basis-Bestätigung in der App und Helferkalender (`F-140`) bereits in Release 1.0 umsetzen. | Produkt / Architektur |
+| **Fehlende hinterlegte Helfertermine verhindern Buchung** (`UC-09`, Ausnahme `6e`) | PB-01, PB-03 | Hoch | Sicherstellen, dass die Mitgründerin (Rosa) vorab Termine eingetragen hat (`F-130`) und ein klarer Hinweis erscheint, falls kein Slot frei ist. | Produkt / Frontend |
+| **Vermischung von Test- und Produktivlogik** (Konsolensimulation aus Ist-Ablauf) | PB-04, PB-05 | Mittel | Testschritte strikt kapseln und bis Release 1.1 vollständig aus dem Produktivpfad sowie dem PlantUML-Soll-Diagramm bereinigen. | QA / Architektur |
+| **Abweichende Zeitziele im Usability-Test** (`ReqMOB-N020`: ≤ 20 min vs. `AK-N020-2`: Ø ≤ 5 min) | PB-02 (Abnahme 1.0) | Niedrig | Vor der Abnahmephase (ab 2027-03-08) einheitliche Messvorgabe für den Test mit der Zielgruppe 65+ dokumentieren. | UX / QA |
+
+### Abhängigkeiten
+
+| Abhängigkeit | Betrifft Item / Release | Muss erledigt sein bis | Verantwortlich |
+| :--- | :--- | :--- | :--- |
+| Schnittstelle `Terminvergabe` (`Terminverwaltung`) und Datenzugriff auf Helferprofile (`Rollen-u. Nutzerverwaltung`) gemäß Review `R1`–`R3` abgestimmt | PB-01, PB-02 (Sprint 1) | 2027-01-15 | Architektur / Backend |
+| Konfliktprüfung (Sperrmechanismus) und Offline-Zwischenspeicherung (`AK-030-2`, `AK-030-4`) technisch festgelegt | PB-03 (Sprint 1) | 2027-01-22 | Produkt / Backend |
+| Voraussetzung aus Vorgänger-Features: Zuweisung durch technischen Leiter (`F-080`) und Terminpflege durch Mitgründerin (`F-130`) stehen als Testdaten bereit | Sprint 1 / Release 1.0 | 2027-01-29 | Backend / QA |
+| Entscheidung zu SMS-Erinnerung ohne Telefonnummer & E-Mail-Fallback (`AK-100-4`) sowie Anbindung externer SMS-Dienst (`UC-07`) | PB-04 (Release 1.1) | 2027-04-09 | Produkt / Backend |
