@@ -17,16 +17,15 @@
 
 ### 2.1 Prozessstruktur und Reihenfolge
 * **Parallele Datenbeschaffung vs. sequenzielle Suche:** Der Soll-Ablauf holt freie Termine und Helferprofil parallel (`Freie Termine abrufen` und `Helferprofil abrufen`) und führt sie in `Terminübersicht erstellen` zusammen. Im Ist-Ablauf dominieren sequenzielle Prüf- und Schleifenlogiken über bestehende Einträge und Termine.
-* **UI-/Benutzerfluss vs. Test-/Konsolensimulation:** Der Soll-Ablauf bildet einen interaktiven Auswahl- und Buchungsfluss (`Terminauswahl öffnen`, `Terminübersicht anzeigen`, `Termin auswählen`, `Bestätigung anzeigen`) ab. Der Ist-Ablauf enthält Testschritte (`Zweite Testanfrage mit Helfer erzeugen`, `Testabbruch: ...`) und reine Konsolensimulationen (`Keine echte Bestaetigung per UI oder Benachrichtigung implementiert.`).
+* **Test-/Konsolensimulation:**  Der Ist-Ablauf enthält Testschritte (`Zweite Testanfrage mit Helfer erzeugen`, `Testabbruch: ...`) und reine Konsolensimulationen (`Keine echte Bestaetigung per UI oder Benachrichtigung implementiert.`).
 * **Rücksprung bei belegtem Termin:** Im Soll-Ablauf führt `[Termin vergeben]` über `Meldung „Termin vergeben“ anzeigen` direkt zurück an den Einstieg vor `Terminauswahl öffnen`. Im Ist-Ablauf wird bei Konflikten/nicht mehr freien Slots teils neu abgefragt oder der Test abgebrochen, ohne einen durchgängigen UI-Auswahldialog zurückzusetzen.
 
-### 2.2 Daten- und Pin-Schnittstellen
-* **Explizite Pins im Soll-Ablauf:** `Freie Termine`, `Helferprofil`, `Terminübersicht` sowie der Anschluss an `Reparaturanfrage [Diagnosetermin vereinbart]` sind als Daten-/Objektflüsse sichtbar.
-* **Implizite Zustände im Ist-Ablauf:** Prüfungen wie `Terminwert fehlt?`, `Kein Helfer gesetzt?`, `Duplikat gefunden?` oder `Termin bereits gebucht?` sind im Ist-Ablauf verstreut über verschiedene Abschnitte verteilt, statt sauber an den Übergang zwischen Auswahl (`Termin auswählen`) und Buchung (`Diagnosetermin buchen`) gebündelt zu sein.
+### 2.2 Zustände 
+* ** Zustände im Ist-Ablauf:** Prüfungen wie `Terminwert fehlt?`, `Kein Helfer gesetzt?`, `Duplikat gefunden?` oder `Termin bereits gebucht?` sind im Ist-Ablauf verstreut über verschiedene Abschnitte verteilt, statt sauber an den Übergang zwischen Auswahl (`Termin auswählen`) und Buchung (`Diagnosetermin buchen`) gebündelt zu sein.
 
 ### 2.3 Rückgabewerte, Fehler und Bestätigung
 * **Status- und Fehlercodes im Ist-Ablauf:** Es existieren Rückgaben wie `TERMIN_NICHT_VERFUEGBAR`, `TERMIN_NICHT_MEHR_FREI` und `ERFOLGREICH` sowie fachliche Fehlermeldungen (`Terminwert fehlt`, `Der Anfrage ist noch kein Helfer zugewiesen`, `Termin ist bereits eingetragen`).
-* **Fehlende echte Bestätigung im Ist-Ablauf:** Eine reale Bestätigung über UI oder Benachrichtigung ist laut Notiz im Ist-Diagramm ausdrücklich nicht umgesetzt; im Soll-Ablauf ist `Bestätigung anzeigen` nach `Diagnosetermin buchen` fester Bestandteil des Abschlusses.
+* **Fehlende Bestätigung im Ist-Ablauf:** Bestätigung über Benachrichtigung ist im Ist-Diagramm ausdrücklich nicht umgesetzt; im Soll-Ablauf ist `Bestätigung anzeigen` nach `Diagnosetermin buchen` fester Bestandteil des Abschlusses.
 
 ---
 
