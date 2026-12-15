@@ -10,4 +10,4 @@
 | 2 | PB-02 | Terminübersicht erstellen und anzeigen | | | | PB-01 | Release 1.0 | Hoch | In Arbeit | Frontend |
 | 3 | PB-03 | Konfliktprüfung und Buchung (Diagnosetermin buchen inkl. Rücksprung bei „Termin vergeben“) | | | | PB-01, PB-02 | Release 1.0 | Hoch | Offen | Backend |
 | 4 | PB-04 | Statuskopplung Reparaturanfrage (Diagnosetermin vereinbart); Echte UI- und Benachrichtigungsbestätigung (statt Konsolensimulation) | | | | PB-03 | Release 1.0 / 1.1 | Mittel / Hoch | Offen | Backend / Frontend |
-| 5 | PB-05 | Bereinigung Testschritte und Angleichung PlantUML-Soll-Diagramm | | | | PB-03 | Release 1.1 | Mittel | Offen | QA / Architektur |
+| 5 | PB-05 | Bereinigung Testschritte und Erstellung eines neuen angeglichenen PlantUML-Soll-Diagramm | | | | PB-03 | Release 1.1 | Mittel | Offen | QA / Architektur |
