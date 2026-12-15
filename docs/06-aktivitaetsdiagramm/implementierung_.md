@@ -1,7 +1,7 @@
 # Vergleichs- und Implementierungsprotokoll: Diagnosetermin buchen
 
 ## 1. Ausgangslage und Vergleichsgegenstand
-* **Ist-Ablauf (PlantUML-Aktivitätsdiagramme):** Zeigt den aktuellen technischen bzw. testgetriebenen Ablauf rund um `Terminverwaltung`, Terminprüfung auf fehlende Werte (`Terminwert fehlt?`), Duplikatprüfung (`Helfer-Referenz und Zeitpunkt gleich?`), Suche nach freien Terminen (`Alle Termine durchlaufen`, `Termin frei und Helfer-Referenz identisch?`) sowie Buchungsversuche inklusive Konsolenausgaben (`Konfliktmeldung ausgeben (Konsolensimulation)`, `Bestaetigung ausgeben (Konsolensimulation)`) und Testabbrüchen (`Testabbruch: ...`).
+* **Ist-Ablauf (PlantUML-Aktivitätsdiagramme):** Zeigt den aktuellen technischen Ablauf rund um `Terminverwaltung`, Terminprüfung auf fehlende Werte (`Terminwert fehlt?`), Duplikatprüfung (`Helfer-Referenz und Zeitpunkt gleich?`), Suche nach freien Terminen (`Alle Termine durchlaufen`, `Termin frei und Helfer-Referenz identisch?`) sowie Buchungsversuche inklusive Meldungen  (`Konfliktmeldung ausgeben`, `Bestaetigung ausgeben`) und Testabbrüchen.
 * **Soll-Ablauf (Pin-Notation):** Zeigt den fachlichen Zielablauf mit klaren Ein- und Ausgangspins an Aktivitäten und Objekten:
   1. `Terminauswahl öffnen`
   2. Paralleler Abruf (`Fork` / `Join`) von `Freie Termine abrufen` (Pin: `Freie Termine`) und `Helferprofil abrufen` (Pin: `Helferprofil`)
