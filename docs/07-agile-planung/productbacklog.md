@@ -12,8 +12,27 @@
 | 4 | PB-04 | Statuskopplung Reparaturanfrage (Diagnosetermin vereinbart); Echte UI- und Benachrichtigungsbestätigung (statt Konsolensimulation) | US3, US4; Szenario Sabine (Kap. 2–3); UC-02 (Nachbedingung, Schritt 6 & 12), UC-05, UC-07; F-030, F-100, F-140, ReqMOB-N060; FE-3, FE-6; R1, R3 | **AK-030-1 / AK-100-1 / AK-100-3 / AK-100-4:** Buchungsbestätigung erscheint innerhalb von 60 s in der App und im Kalender des Helfers (F-140); Status der Reparaturanfrage wechselt auf „Diagnosetermin vereinbart“; optionale SMS-Erinnerung 24 h vor Termin (≥ 99 % Zustellung innerhalb 10 min, Retry nach 5/15 min). | 5 | PB-03 | Release 1.0 / 1.1 | Mittel / Hoch | Offen | Backend / Frontend |
 | 5 | PB-05 | Bereinigung Testschritte und Erstellung eines neuen angeglichenen PlantUML-Soll-Diagramm | Übung 5 Reviewprotokoll (R1–R3); UC-02, UC-05; F-030, F-140, ReqMOB-N080 | **Review- & QS-Prüfnachweis:** Bereinigte Testfälle ohne Konsolensimulations-Artefakte; PlantUML-Soll-Diagramm bildet Schnittstellen (`Terminvergabe`, `Benachrichtigungsversand`, `Persistenz`) gemäß R1–R3 konsistent ab; Review-Abnahme durch QA & Architektur. | 3 | PB-03 | Release 1.1 | Mittel | Offen | QA / Architektur |
 
-## Sprintplanung
+## 2. Sprint Backlog – Sprint 1
 
+
+* **Sprint-Ziel:** [Hilfesuchende können ihren zugewiesenen Helfer samt freien Zeitfenstern einsehen und einen Diagnosetermin konfliktfrei buchen.]
+* **Ausgewählte Item-IDs:** [PB-01, PB-02, PB-03] *(Gesamtaufwand: [16] Story Points)*
+
+### Aufgabenplanung (Implementierung, Integration & Tests)
+
+| Item-ID | Task-ID | Kategorie | Konkreter Arbeitsschritt (Task) | Zugehörige AK / Anforderungen | Verantwortlich | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| PB-01 | T-01.1 | Implementierung | [Backend-Endpunkte für paralleles Laden von Helferprofil und freien Terminen entwickeln] | [F-030, UC-04, R1, R3] | Backend | In Arbeit |
+| PB-01 | T-01.2 | Integration | [Datenabruf ins Frontend einbinden; Ladeanzeige (> 1 s) und Timeout-Hinweis (15 s) integrieren] | [AK-N030-2] | Frontend | Offen |
+| PB-01 | T-01.3 | Test | [Lasttest mit 200 gleichzeitigen Nutzern (4G) durchführen; Antwortzeit ≤ 2 s prüfen] | [AK-N030-1, ReqMOB-N030] | QA | Offen |
+| PB-02 | T-02.1 | Implementierung | [UI-Ansicht für Helferprofil (inkl. Bewertung) und freie Terminslots erstellen] | [F-030, ReqMOB-N010] | Frontend | In Arbeit |
+| PB-02 | T-02.2 | Integration | [Echte Backend-Daten aus PB-01 in die Terminübersicht einbinden] | [UC-04, UC-05] | Frontend | Offen |
+| PB-02 | T-02.3 | Test | [Barrierefreiheits-Test (200 % Schrift, Kontrast ≥ 4,5:1) und Usability-Test (Zielgruppe 65+) durchführen] | [ReqMOB-N010, AK-N020-1 bis 4] | QA / UX | Offen |
+| PB-03 | T-03.1 | Implementierung | [Buchungslogik inkl. Sperrmechanismus gegen Doppelbuchungen in Terminverwaltung umsetzen] | [F-030, UC-05, R1] | Backend | Offen |
+| PB-03 | T-03.2 | Integration | [Fehlerdialog bei vergebenem Termin + Neuladen der Liste sowie Offline-Retry im Frontend anbinden] | [AK-030-2, AK-030-4, ReqMOB-N110] | Backend / Frontend | Offen |
+| PB-03 | T-03.3 | Test | [Konflikttest (2 Geräte buchen zeitgleich denselben Termin) und Offline-Test (Flugmodus) durchführen] | [AK-030-1, AK-030-2, AK-030-4] | QA | Offen |
+
+---
 ## Definition of Done (DoD)
 - Alle Akzeptanzkriterien (AK) sind erfüllt und durch Tests nachweislich abgenommen.
 - Code ist in der Versionsverwaltung (Git) integriert, kompiliert fehlerfrei und besteht alle Unit-Tests.
