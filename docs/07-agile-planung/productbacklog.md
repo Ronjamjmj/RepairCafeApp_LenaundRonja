@@ -1,4 +1,4 @@
-# Sprintplanung für Agile Planung Produktbacklog 
+# Sprintplanung für Agile Planung Produktbacklog
 
 ## Geordnetes Backlog
 
@@ -6,8 +6,8 @@
 
 | Rang | Item-ID | Funktion / Arbeit | Quellen (Story, Szenario, Anforderung) | Akzeptanzkriterien / Prüfnachweis | Story Points | Abhängigkeit | Release | Priorität | Status | Verantwortlich |
 | :--- | :--- | :--- | :--- | :--------- | :---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | PB-01 | Terminauswahl öffnen und paralleles Laden (Freie Termine & Helferprofil) | | | | – | Release 1.0 | Hoch | In Arbeit | Backend / Frontend |
-| 2 | PB-02 | Terminübersicht erstellen und anzeigen | | | | PB-01 | Release 1.0 | Hoch | In Arbeit | Frontend |
-| 3 | PB-03 | Konfliktprüfung und Buchung (Diagnosetermin buchen inkl. Rücksprung bei „Termin vergeben“) | | | | PB-01, PB-02 | Release 1.0 | Hoch | Offen | Backend |
-| 4 | PB-04 | Statuskopplung Reparaturanfrage (Diagnosetermin vereinbart); Echte UI- und Benachrichtigungsbestätigung (statt Konsolensimulation) | | | | PB-03 | Release 1.0 / 1.1 | Mittel / Hoch | Offen | Backend / Frontend |
-| 5 | PB-05 | Bereinigung Testschritte und Erstellung eines neuen angeglichenen PlantUML-Soll-Diagramm | | | | PB-03 | Release 1.1 | Mittel | Offen | QA / Architektur |
+| 1 | PB-01 | Terminauswahl öffnen und paralleles Laden (Freie Termine & Helferprofil) | US3, US11; Szenario Sabine (Kap. 2); UC-04, UC-05, UC-09; F-030, F-130, ReqMOB-N030; FE-3 | **AK-N030-1 / AK-N030-2:** Anzeige der freien Termine und des zugewiesenen Helferprofils (inkl. Bewertung) bei 200 gleichzeitigen Nutzern (4G-Simulation) in ≤ 2 s (95. Perzentil); Ladeanzeige ab > 1 s Wartezeit, Fehlermeldung nach 15 s ohne Datenverlust. | 5 | – | Release 1.0 | Hoch | In Arbeit | Backend / Frontend |
+| 2 | PB-02 | Terminübersicht erstellen und anzeigen | US3; Szenario Sabine (Kap. 2); UC-04, UC-05; F-030, ReqMOB-N010, ReqMOB-N020; FE-3 | **AK-030-1 / AK-N020-3 / AK-N020-4:** Übersichtsseite mit Datum, Uhrzeit, Ort und Helfername ist bei 200 % Systemschriftgröße und Kontrast ≥ 4,5:1 lesbar; ≥ 4 von 5 Testpersonen (65+) schließen Buchung ohne Hilfe in ≤ 20 min (Ø ≤ 5 min, max. ≤ 2 Fehlbedienungen) ab. | 3 | PB-01 | Release 1.0 | Hoch | In Arbeit | Frontend |
+| 3 | PB-03 | Konfliktprüfung und Buchung (Diagnosetermin buchen inkl. Rücksprung bei „Termin vergeben“) | US3; Szenario Sabine (Kap. 2); UC-02 (Schritt 6), UC-05; F-030, ReqMOB-N030, ReqMOB-N110; FE-3; R1 (`Terminvergabe`) | **AK-030-1 / AK-030-2 / AK-030-4:** Keine Doppelbuchung bei parallelem Zugriff (2 Testgeräte); bei vergebenem Termin erscheint „Dieser Termin ist leider nicht mehr frei“ mit aktualisierter Liste; bei Verbindungsabbruch (Flugmodus) bleibt Auswahl erhalten („Erneut versuchen“). | 8 | PB-01, PB-02 | Release 1.0 | Hoch | Offen | Backend |
+| 4 | PB-04 | Statuskopplung Reparaturanfrage (Diagnosetermin vereinbart); Echte UI- und Benachrichtigungsbestätigung (statt Konsolensimulation) | US3, US4; Szenario Sabine (Kap. 2–3); UC-02 (Nachbedingung, Schritt 6 & 12), UC-05, UC-07; F-030, F-100, F-140, ReqMOB-N060; FE-3, FE-6; R1, R3 | **AK-030-1 / AK-100-1 / AK-100-3 / AK-100-4:** Buchungsbestätigung erscheint innerhalb von 60 s in der App und im Kalender des Helfers (F-140); Status der Reparaturanfrage wechselt auf „Diagnosetermin vereinbart“; optionale SMS-Erinnerung 24 h vor Termin (≥ 99 % Zustellung innerhalb 10 min, Retry nach 5/15 min). | 5 | PB-03 | Release 1.0 / 1.1 | Mittel / Hoch | Offen | Backend / Frontend |
+| 5 | PB-05 | Bereinigung Testschritte und Erstellung eines neuen angeglichenen PlantUML-Soll-Diagramm | Übung 5 Reviewprotokoll (R1–R3); UC-02, UC-05; F-030, F-140, ReqMOB-N080 | **Review- & QS-Prüfnachweis:** Bereinigte Testfälle ohne Konsolensimulations-Artefakte; PlantUML-Soll-Diagramm bildet Schnittstellen (`Terminvergabe`, `Benachrichtigungsversand`, `Persistenz`) gemäß R1–R3 konsistent ab; Review-Abnahme durch QA & Architektur. | 3 | PB-03 | Release 1.1 | Mittel | Offen | QA / Architektur |
