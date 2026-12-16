@@ -1,4 +1,9 @@
 import java.io.IOException;
+import java.time.format.DateTimeParseException;
+import java.time.LocalDateTime;
+import java.util.Collections;
+import java.util.EnumSet;
+import java.util.stream.Collectors;
 
 public final class ServerMain {
     private ServerMain() { }
@@ -8,6 +13,31 @@ public final class ServerMain {
             throw new IllegalArgumentException("ServerMain akzeptiert keine Argumente.");
         }
 
+        Nutzer sabine = new Nutzer(
+                "N-001", "Sabine Weber", "12345",
+                Collections.emptySet(), Collections.emptySet());
+        Nutzer jonas = new Nutzer(
+                "N-002", "Jonas Keller", "12345",
+                EnumSet.of(RollenTyp.HELFER), EnumSet.of(Fachgebiet.KUECHENGERAETE));
+        Reparaturanfrage anfrage = new Reparaturanfrage(
+                "A-001",
+                LocalDateTime.of(2026, 11, 25, 14, 0),
+                "Pumpt kein Wasser und macht laute Geräusche.",
+                sabine,
+                AnfrageStatus.OFFEN,
+                Fachgebiet.KUECHENGERAETE);
+        IAnfrageverwaltung anfrageverwaltung =
+                new Anfrageverwaltung(new Nutzerverwaltung());
+        if (anfrageverwaltung.helferZuweisen(anfrage, jonas) != Zuweisungsergebnis.ERFOLGREICH) {
+            throw new IllegalStateException("Der Demo-Helfer konnte der Anfrage nicht zugewiesen werden.");
+        }
+
+        Terminverwaltung terminverwaltung = new Terminverwaltung();
+        terminverwaltung.terminEintragen(new Diagnosetermin(
+                jonas, LocalDateTime.of(2026, 12, 12, 10, 0)));
+        terminverwaltung.terminEintragen(new Diagnosetermin(
+                jonas, LocalDateTime.of(2026, 12, 12, 11, 0)));
+
         SWE1LocalHttpServer server = new SWE1LocalHttpServer();
 
         server.route("GET", "/api/ping", fields -> {
@@ -15,6 +45,40 @@ public final class ServerMain {
                 return new SWE1LocalHttpServer.Reply(400, "Diese Route akzeptiert keine Parameter.");
             }
             return new SWE1LocalHttpServer.Reply(200, "bereit");
+        });
+
+        server.route("GET", "/api/termine", fields -> {
+            if (!fields.isEmpty()) {
+                return new SWE1LocalHttpServer.Reply(400, "Diese Route akzeptiert keine Parameter.");
+            }
+            String termine = terminverwaltung.freieTermineFuer(anfrage).stream()
+                    .map(termin -> termin.getZeitpunkt().toString())
+                    .collect(Collectors.joining("\n"));
+            return new SWE1LocalHttpServer.Reply(200, termine);
+        });
+
+        server.route("POST", "/api/termin-buchen", fields -> {
+            if (fields.size() != 1 || !fields.containsKey("zeitpunkt")) {
+                return new SWE1LocalHttpServer.Reply(400, "Erwartet wird das Feld zeitpunkt.");
+            }
+
+            LocalDateTime zeitpunkt;
+            try {
+                zeitpunkt = LocalDateTime.parse(fields.get("zeitpunkt"));
+            } catch (DateTimeParseException invalidDateTime) {
+                return new SWE1LocalHttpServer.Reply(400, "Der Zeitpunkt ist ungültig.");
+            }
+
+            Terminbuchungsergebnis ergebnis =
+                    terminverwaltung.bucheDiagnosetermin(anfrage, zeitpunkt);
+            return switch (ergebnis) {
+                case ERFOLGREICH -> new SWE1LocalHttpServer.Reply(
+                        200, "Termin erfolgreich gebucht: " + zeitpunkt + " bei " + jonas.getName() + ".");
+                case TERMIN_NICHT_MEHR_FREI -> new SWE1LocalHttpServer.Reply(
+                        409, "Dieser Termin ist leider nicht mehr frei.");
+                case TERMIN_NICHT_VERFUEGBAR -> new SWE1LocalHttpServer.Reply(
+                        404, "Der Termin ist nicht verfügbar.");
+            };
         });
 
         server.start();

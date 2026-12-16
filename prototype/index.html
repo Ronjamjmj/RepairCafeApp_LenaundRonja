@@ -342,7 +342,8 @@
   <main>
     <p class="eyebrow">Deine Reparaturanfrage</p>
     <h1>Diagnosetermin buchen</h1>
-    <p class="intro">Wähle einen freien Termin bei der Helferin, die deiner Anfrage zugewiesen wurde.</p>
+    <p class="intro">Wähle einen freien Termin bei dem Helfer, der deiner Anfrage zugewiesen wurde.</p>
+    <p class="notice" id="server-response" role="status" aria-live="polite" hidden></p>
 
     <nav aria-label="Buchungsschritte">
       <ol class="steps">
@@ -357,12 +358,12 @@
       <p class="card-copy">Hier siehst du die Beispieldaten für den nächsten Schritt.</p>
       <div class="request">
         <p class="request-label">Gerät und Problem</p>
-        <strong>Toaster heizt nicht</strong>
+        <strong>Pumpt kein Wasser und macht laute Geräusche</strong>
       </div>
       <div class="helper">
-        <div class="avatar" aria-hidden="true">MF</div>
+        <div class="avatar" aria-hidden="true">JK</div>
         <div>
-          <div class="helper-name">Mara Fischer</div>
+          <div class="helper-name">Jonas Keller</div>
           <div class="rating"><span aria-label="Bewertung">★★★★★</span> 4,8</div>
         </div>
       </div>
@@ -373,7 +374,7 @@
 
     <section class="card" data-screen="1" hidden>
       <h2>Wähle einen freien Termin</h2>
-      <p class="card-copy">Termine bei Mara Fischer · Beispieldaten</p>
+      <p class="card-copy">Termine bei Jonas Keller · Beispieldaten aus dem Java-Server</p>
       <p class="notice" id="conflict-notice" role="alert" hidden>
         Dieser Termin ist leider nicht mehr frei. Die Termine wurden aktualisiert. Bitte wähle einen anderen.
       </p>
@@ -398,7 +399,7 @@
         <span class="calendar-icon" aria-hidden="true">▦</span>
         <div>
           <strong id="confirmation-time"></strong>
-          <small>Diagnosetermin · Toaster heizt nicht · Mara Fischer</small>
+          <small>Diagnosetermin · Reparaturanfrage A-001 · Jonas Keller</small>
           <small>Termin im Kalender der Helferin</small>
         </div>
       </div>
@@ -406,13 +407,6 @@
   </main>
 
   <script>
-    const appointments = [
-      { date: "Dienstag, 12. Januar 2027", time: "10:00 Uhr" },
-      { date: "Dienstag, 12. Januar 2027", time: "14:30 Uhr" },
-      { date: "Donnerstag, 14. Januar 2027", time: "09:30 Uhr" },
-      { date: "Freitag, 15. Januar 2027", time: "11:00 Uhr" }
-    ];
-
     const screens = [...document.querySelectorAll("[data-screen]")];
     const stepButtons = [...document.querySelectorAll("[data-step]")];
     const slotsContainer = document.querySelector("#date-options");
@@ -420,10 +414,12 @@
     const bookButton = document.querySelector("#book-slot");
     const conflictButton = document.querySelector("#simulate-conflict");
     const conflictNotice = document.querySelector("#conflict-notice");
-    const unavailable = new Set();
+    const responseNotice = document.querySelector("#server-response");
+    let appointments = [];
     let furthestStep = 0;
     let selectedAppointment = null;
     let bookedAppointment = null;
+    let loadingAppointments = false;
 
     function showStep(step) {
       furthestStep = Math.max(furthestStep, step);
@@ -442,9 +438,8 @@
 
     function renderAppointments() {
       slotsContainer.replaceChildren();
-      const available = appointments.filter((appointment) => !unavailable.has(appointment.time + appointment.date));
       const grouped = new Map();
-      available.forEach((appointment) => {
+      appointments.forEach((appointment) => {
         if (!grouped.has(appointment.date)) grouped.set(appointment.date, []);
         grouped.get(appointment.date).push(appointment);
       });
@@ -472,49 +467,144 @@
         slotsContainer.append(group);
       });
 
-      if (available.length === 0) {
+      if (appointments.length === 0 && !loadingAppointments) {
         const empty = document.createElement("p");
         empty.className = "card-copy";
         empty.textContent = "Zurzeit werden keine freien Termine angezeigt.";
         slotsContainer.append(empty);
+      } else if (loadingAppointments) {
+        const loading = document.createElement("p");
+        loading.className = "card-copy";
+        loading.textContent = "Freie Termine werden vom Server geladen …";
+        slotsContainer.append(loading);
       }
 
-      bookButton.disabled = !selectedAppointment || bookedAppointment !== null;
-      conflictButton.disabled = !selectedAppointment || bookedAppointment !== null;
+      bookButton.disabled = !selectedAppointment || bookedAppointment !== null || loadingAppointments;
+      conflictButton.disabled = !selectedAppointment || bookedAppointment !== null || loadingAppointments;
+    }
+
+    function formatAppointment(value) {
+      const [date, time] = value.split("T");
+      const [year, month, day] = date.split("-").map(Number);
+      const [hour, minute] = time.split(":");
+      const localDate = new Date(year, month - 1, day);
+      return {
+        value,
+        date: new Intl.DateTimeFormat("de-DE", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        }).format(localDate),
+        time: `${hour}:${minute} Uhr`
+      };
+    }
+
+    async function loadAppointments() {
+      loadingAppointments = true;
+      renderAppointments();
+      try {
+        const response = await fetch("/api/termine");
+        const body = await response.text();
+        responseNotice.textContent = body || "Der Server hat keine freien Termine zurückgegeben.";
+        responseNotice.hidden = false;
+        if (!response.ok) {
+          responseNotice.textContent = body || `Serverfehler (${response.status}).`;
+          return;
+        }
+        appointments = body.trim() ? body.trim().split(/\r?\n/).map(formatAppointment) : [];
+        if (selectedAppointment) {
+          selectedAppointment = appointments.find(
+            (appointment) => appointment.value === selectedAppointment.value
+          ) || null;
+        }
+      } catch (error) {
+        responseNotice.textContent = error instanceof TypeError
+          ? "Der lokale Server ist nicht erreichbar."
+          : error.message;
+        responseNotice.hidden = false;
+      } finally {
+        loadingAppointments = false;
+        renderAppointments();
+      }
+    }
+
+    async function sendBooking(appointment) {
+      const response = await fetch("/api/termin-buchen", {
+        method: "POST",
+        body: new URLSearchParams({ zeitpunkt: appointment.value })
+      });
+      return { ok: response.ok, status: response.status, text: await response.text() };
+    }
+
+    function showServerResponse(text) {
+      responseNotice.textContent = text;
+      responseNotice.hidden = false;
     }
 
     stepButtons.forEach((button) => {
       button.addEventListener("click", () => {
         const step = Number(button.dataset.step);
-        if (step === 1) renderAppointments();
+        if (step === 1) loadAppointments();
         showStep(step);
       });
     });
 
     document.querySelector("#show-slots").addEventListener("click", () => {
       conflictNotice.hidden = true;
-      renderAppointments();
+      loadAppointments();
       showStep(1);
     });
 
     document.querySelector("#back-to-overview").addEventListener("click", () => showStep(0));
-    bookButton.addEventListener("click", () => {
+    bookButton.addEventListener("click", async () => {
       if (!selectedAppointment) return;
-      bookedAppointment = selectedAppointment;
-      unavailable.add(bookedAppointment.time + bookedAppointment.date);
-      selectedAppointment = null;
-      document.querySelector("#confirmation-time").textContent =
-        `${bookedAppointment.date} · ${bookedAppointment.time}`;
-      renderAppointments();
-      showStep(2);
+      bookButton.disabled = true;
+      try {
+        const result = await sendBooking(selectedAppointment);
+        showServerResponse(result.text);
+        if (result.ok) {
+          bookedAppointment = selectedAppointment;
+          selectedAppointment = null;
+          document.querySelector("#confirmation-time").textContent =
+            `${bookedAppointment.date} · ${bookedAppointment.time}`;
+          showStep(2);
+        } else if (result.status === 409) {
+          selectedAppointment = null;
+          conflictNotice.textContent = result.text;
+          conflictNotice.hidden = false;
+          await loadAppointments();
+        }
+      } catch (error) {
+        showServerResponse(error instanceof TypeError
+          ? "Der lokale Server ist nicht erreichbar. Deine Terminauswahl bleibt erhalten."
+          : error.message);
+      } finally {
+        renderAppointments();
+      }
     });
 
-    conflictButton.addEventListener("click", () => {
+    conflictButton.addEventListener("click", async () => {
       if (!selectedAppointment) return;
-      unavailable.add(selectedAppointment.time + selectedAppointment.date);
-      selectedAppointment = null;
-      conflictNotice.hidden = false;
-      renderAppointments();
+      conflictButton.disabled = true;
+      try {
+        const simulatedBooking = await sendBooking(selectedAppointment);
+        if (!simulatedBooking.ok) {
+          showServerResponse(simulatedBooking.text);
+          return;
+        }
+        const conflict = await sendBooking(selectedAppointment);
+        showServerResponse(conflict.text);
+        if (conflict.status === 409) {
+          selectedAppointment = null;
+          conflictNotice.textContent = conflict.text;
+          conflictNotice.hidden = false;
+          await loadAppointments();
+        }
+      } catch (error) {
+        showServerResponse(error instanceof TypeError
+          ? "Der lokale Server ist nicht erreichbar. Deine Terminauswahl bleibt erhalten."
+          : error.message);
+      } finally {
+        renderAppointments();
+      }
     });
 
     renderAppointments();
