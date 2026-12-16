@@ -18,4 +18,4 @@
 - **Copilot** – Öffnen Sie den Repository-Ordner in Ihrer IDE. Starten Sie die in Übung 1 eingerichtete Copilot CLI mit `copilot` im integrierten Terminal. Die einzelnen Übungen erklären, welche Unterstützung und Quellen jeweils freigegeben sind.
 - **Java** – Übung 4 erklärt, wie Sie `Main.java` in IntelliJ oder im Terminal starten.
 
-Ihre Ergebnisse liegen in `docs/`, `src/` und `prototype/`. Der Kurs pflegt die Regeln, Skills, Übungshinweise und die gemeinsame IntelliJ-Konfiguration. Die Ausgangsvisionen unter `docs/` sind einmaliges Startmaterial.
+Ihre Ergebnisse liegen in `docs/`, `src/` und `prototype_R1`. Der Kurs pflegt die Regeln, Skills, Übungshinweise und die gemeinsame IntelliJ-Konfiguration. Die Ausgangsvisionen unter `docs/` sind einmaliges Startmaterial.
