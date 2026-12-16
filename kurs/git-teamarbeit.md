@@ -87,7 +87,7 @@ Ein Remote ist eine benannte Repository-Adresse. Nach der Einrichtung gilt auf b
 - `origin` → Ihr eigenes Team-Repository: dorthin pushen Sie.
 - `vorlage` → `https://github.com/HMFK07/Uebung3_SWE1.git`: von dort holen Sie Kursaktualisierungen.
 
-Pushen Sie **ausschließlich zu `origin`**, nachdem Sie dessen Adresse geprüft haben. Der Kurs pflegt `README.md`, `AGENTS.md`, `.github/`, `.agents/skills/`, `kurs/` und die portable IntelliJ-Konfiguration (`SWE1.iml`, `.idea/modules.xml`, `.run/Main.run.xml`). Ihre Ergebnisse liegen in `docs/`, `src/` und `../prototype_R1`. Ausgangsvisionen unter `docs/` sind einmaliges Startmaterial. Für Übung 7 liefert die Lehrvorlage unter `docs/07-agile-planung/` und `../prototype_R1` nur leere `.gitkeep`-Dateien. Die Ergebnisdateien legt Ihr Team an und pflegt sie auch nach späteren Kursaktualisierungen selbst. Kopieren Sie bei Kursaktualisierungen keine Verzeichnisse pauschal über Ihre Ergebnisse.
+Pushen Sie **ausschließlich zu `origin`**, nachdem Sie dessen Adresse geprüft haben. Der Kurs pflegt `README.md`, `AGENTS.md`, `.github/`, `.agents/skills/`, `kurs/` und die portable IntelliJ-Konfiguration (`SWE1.iml`, `.idea/modules.xml`, `.run/Main.run.xml`). Ihre Ergebnisse liegen in `docs/`, `src/` und `../prototype`. Ausgangsvisionen unter `docs/` sind einmaliges Startmaterial. Für Übung 7 liefert die Lehrvorlage unter `docs/07-agile-planung/` und `../prototype` nur leere `.gitkeep`-Dateien. Die Ergebnisdateien legt Ihr Team an und pflegt sie auch nach späteren Kursaktualisierungen selbst. Kopieren Sie bei Kursaktualisierungen keine Verzeichnisse pauschal über Ihre Ergebnisse.
 
 ## Einmalige Einrichtung
 

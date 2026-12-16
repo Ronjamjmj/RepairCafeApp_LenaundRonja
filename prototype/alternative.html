@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Repairfee – Diagnosetermin</title>
+  <title>Repair Café – Diagnosetermin</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #342847;
-      --muted: #716981;
-      --green: #7351b8;
-      --green-dark: #53318e;
-      --green-pale: #f1ebfb;
-      --line: #e4ddec;
+      --ink: #20332c;
+      --muted: #64746d;
+      --green: #23734f;
+      --green-dark: #18563a;
+      --green-pale: #e9f4ed;
+      --line: #dce5df;
       --surface: #fff;
-      --background: #faf8fc;
-      --warning: #81532e;
-      --warning-pale: #faf0e5;
+      --background: #f5f8f5;
+      --warning: #8a4d10;
+      --warning-pale: #fff3df;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -37,7 +37,6 @@
       justify-content: space-between;
       gap: 20px;
       padding: 18px max(24px, calc((100% - 1040px) / 2));
-      padding-bottom: 0;
       background: var(--surface);
       border-bottom: 1px solid var(--line);
     }
@@ -53,8 +52,8 @@
 
     .brand-mark {
       display: grid;
-      width: 112px;
-      height: 112px;
+      width: 56px;
+      height: 56px;
       flex: 0 0 auto;
       place-items: center;
       overflow: hidden;
@@ -64,7 +63,7 @@
     .brand-mark img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
     }
 
     .demo-label {
@@ -240,13 +239,13 @@
       font-size: 15px;
     }
 
-    .time-options {
+    .date-group > div {
       display: flex;
       flex-wrap: wrap;
       gap: 9px;
     }
 
-    .time-option {
+    .date-group button {
       min-width: 96px;
       padding: 11px 15px;
       border: 1px solid var(--line);
@@ -257,9 +256,9 @@
       font-weight: 650;
     }
 
-    .time-option:hover { border-color: var(--green); }
+    .date-group button:hover { border-color: var(--green); }
 
-    .time-option[aria-pressed="true"] {
+    .date-group button[aria-pressed="true"] {
       border-color: var(--green);
       background: var(--green-pale);
       color: var(--green-dark);
@@ -335,7 +334,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark"><img src="logo.png" alt=""></span> Repairfee</div>
+    <div class="brand"><span class="brand-mark"><img src="logo-alternative1.png" alt=""></span> Repairfee</div>
     <span class="demo-label">Klick-Prototyp · Beispieldaten</span>
   </header>
 
@@ -378,6 +377,7 @@
         Dieser Termin ist leider nicht mehr frei. Die Termine wurden aktualisiert. Bitte wähle einen anderen.
       </p>
       <div class="dates" id="date-options" aria-label="Freie Termine"></div>
+      <div id="time-options-template" hidden></div>
       <div class="actions">
         <button class="button" type="button" id="book-slot" disabled>Termin buchen</button>
         <button class="button secondary" type="button" id="simulate-conflict" disabled>
@@ -413,6 +413,7 @@
     const screens = [...document.querySelectorAll("[data-screen]")];
     const stepButtons = [...document.querySelectorAll("[data-step]")];
     const slotsContainer = document.querySelector("#date-options");
+    const timeOptionsTemplate = document.querySelector("#time-options-template");
     const bookButton = document.querySelector("#book-slot");
     const conflictButton = document.querySelector("#simulate-conflict");
     const conflictNotice = document.querySelector("#conflict-notice");
@@ -450,13 +451,13 @@
         group.className = "date-group";
         const heading = document.createElement("h3");
         heading.textContent = date;
-        const options = document.createElement("div");
-        options.className = "time-options";
+        const options = timeOptionsTemplate.cloneNode();
+        options.removeAttribute("id");
+        options.removeAttribute("hidden");
 
         items.forEach((appointment) => {
           const button = document.createElement("button");
           button.type = "button";
-          button.className = "time-option";
           button.textContent = appointment.time;
           button.setAttribute("aria-pressed", String(selectedAppointment === appointment));
           button.addEventListener("click", () => {

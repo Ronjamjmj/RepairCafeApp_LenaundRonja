@@ -49,7 +49,7 @@ Nutze HTML, CSS und bei Bedarf einfaches JavaScript, ohne Frameworks, npm, Build
 externe Dienste, Datenbank oder Java-Backend. Fehlen fachliche Angaben, frage kurz nach.
 ```
 
-Öffnen Sie `../prototype_R1` per Doppelklick im Browser und spielen Sie den Ablauf durch. Prüfen Sie im Team, ob er zu Ihrer Auswahl passt und verständlich ist. Halten Sie mindestens eine Erkenntnis- oder Verbesserungsidee fest.
+Öffnen Sie `../prototype` per Doppelklick im Browser und spielen Sie den Ablauf durch. Prüfen Sie im Team, ob er zu Ihrer Auswahl passt und verständlich ist. Halten Sie mindestens eine Erkenntnis- oder Verbesserungsidee fest.
 
 ## Abgabe
 
