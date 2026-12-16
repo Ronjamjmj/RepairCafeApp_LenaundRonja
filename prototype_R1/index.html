@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Repair Café – Diagnosetermin</title>
+  <title>Repairfee – Diagnosetermin</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #20332c;
-      --muted: #64746d;
-      --green: #23734f;
-      --green-dark: #18563a;
-      --green-pale: #e9f4ed;
-      --line: #dce5df;
+      --ink: #342847;
+      --muted: #716981;
+      --green: #7351b8;
+      --green-dark: #53318e;
+      --green-pale: #f1ebfb;
+      --line: #e4ddec;
       --surface: #fff;
-      --background: #f5f8f5;
-      --warning: #8a4d10;
-      --warning-pale: #fff3df;
+      --background: #faf8fc;
+      --warning: #81532e;
+      --warning-pale: #faf0e5;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -37,6 +37,7 @@
       justify-content: space-between;
       gap: 20px;
       padding: 18px max(24px, calc((100% - 1040px) / 2));
+      padding-bottom: 0;
       background: var(--surface);
       border-bottom: 1px solid var(--line);
     }
@@ -52,8 +53,8 @@
 
     .brand-mark {
       display: grid;
-      width: 56px;
-      height: 56px;
+      width: 112px;
+      height: 112px;
       flex: 0 0 auto;
       place-items: center;
       overflow: hidden;
@@ -63,7 +64,7 @@
     .brand-mark img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .demo-label {
