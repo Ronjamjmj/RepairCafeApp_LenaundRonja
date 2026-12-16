@@ -1,6 +1,72 @@
 # Git-Teamarbeit – von der Lehrvorlage zum Team-Repository
 
-Diese Anleitung führt von der einmaligen Einrichtung über die Arbeit zu zweit bis zur Übernahme späterer Kursaktualisierungen. Führen Sie Befehle im **normalen Terminal Ihrer IDE** (VS Code oder IntelliJ) im Repository-Ordner aus, nicht im Copilot-Dialog. Die Beispiele verwenden den Branch `main`.
+Ab Übung 8 können Sie Git über die IntelliJ-Oberfläche oder im Terminal bedienen. Für Terminalbefehle öffnen Sie das normale IDE-Terminal im Ordner Ihres Team-Repositorys. Commit und Push führen Sie selbst aus. Wenn Sie zum ersten Mal zu zweit mit Git arbeiten, beginnen Sie mit der [einmaligen Einrichtung](#einmalige-einrichtung).
+
+## Ab Übung 8 gemeinsam auf main
+
+Sie arbeiten abwechselnd auf `main`. Das ist der gemeinsame Branch, also die gemeinsame Versionslinie Ihres Teams. Wer übernimmt, holt zuerst den aktuellen Stand. Wer fertig ist, erstellt einen Commit, pusht ihn und gibt der anderen Person Bescheid.
+
+Ein **Remote** ist eine in Git gespeicherte Verbindung zu einem anderen Repository. Sie hat einen Namen und eine Adresse.
+
+| Git-Begriff | Was bedeutet das für Sie? |
+|---|---|
+| `origin` | Die Adresse Ihres Team-Repositorys auf GitHub. Von dort holen Sie den Teamstand und dorthin pushen Sie. |
+| `vorlage` | Die Adresse der Lehrvorlage `HMFK07/Uebung3_SWE1`. Von dort holen Sie Kursupdates. |
+| Pull | Holt die Commits vom Team-Repository in Ihre lokale Arbeitskopie. |
+| Commit | Speichert die ausgewählten Änderungen mit einer kurzen Nachricht in der lokalen Git-Historie. |
+| Push | Überträgt Ihre lokalen Commits zu GitHub. Pushen Sie ausschließlich zu `origin`. |
+
+### Lehrvorlage einmal übernehmen
+
+Eine Person übernimmt das Kursupdate für beide. Vergewissern Sie sich vorher, dass `origin` auf Ihr Team-Repository und `vorlage` auf die Lehrvorlage zeigt. In IntelliJ finden Sie die Adressen unter **Git → Manage Remotes**. Im Terminal zeigt `git remote -v` die Adressen an. [Bestehendes Team-Repository](#bestehendes-team-repository)
+
+**Liegt Ihre Arbeit aus Übung 7 noch auf einem Übungsbranch?** Bewahren Sie den Branch und alle lokalen Änderungen auf. Schauen Sie mit der Lehrperson, was auf `main` fehlt. Die Lehrperson hilft Ihnen, die fertigen Änderungen für Planung, Code und Prototyp auf `main` zu übernehmen. Pushen Sie den gemeinsamen Stand zu `origin` und übernehmen Sie danach das Kursupdate.
+
+Wenn Sie die gemeinsame IntelliJ-Konfiguration zum ersten Mal übernehmen, sichern Sie vorher Ihre eigenen lokalen Einstellungen außerhalb des Repositorys. Dazu gehören die Ordner `.idea/` und `.run/` und Ihre eigenen `.iml`-Dateien.
+
+Beginnen Sie mit einer Arbeitskopie ohne offene Änderungen. In IntelliJ sehen Sie offene Dateien im Fenster **Commit**, im Terminal zeigt sie `git status`. Gibt es offene Änderungen oder noch nicht gepushte Commits, klären Sie gemeinsam, zu welchem Arbeitsstand sie gehören.
+
+#### Kursupdate über IntelliJ
+
+1. Wechseln Sie bei Bedarf auf Ihren lokalen Branch `main` und holen Sie den Teamstand. [Pull über IntelliJ](#übergabe-über-intellij)
+2. Wählen Sie **Git → Fetch**. Damit lädt IntelliJ auch den aktuellen Stand von `vorlage` herunter. Ihre Arbeitsdateien ändern sich dadurch noch nicht.
+3. Öffnen Sie **Git → Branches**. Wählen Sie unter **Remote Branches** den Eintrag `vorlage/main` und die Aktion **Merge 'vorlage/main' into 'main'**. Damit übernehmen Sie die Kursdateien in Ihren lokalen Branch `main`. [IntelliJ-Hilfe zum Merge](https://www.jetbrains.com/help/idea/apply-changes-from-one-branch-to-another.html#merge-branches)
+
+#### Kursupdate im Terminal
+
+Führen Sie die Befehle einzeln aus. `fetch` lädt die Kursänderungen von `vorlage` herunter. `merge` übernimmt sie in Ihre lokale Arbeitskopie auf `main`.
+
+```bash
+git switch main
+git pull --ff-only origin main
+git fetch vorlage
+git merge --no-edit vorlage/main
+```
+
+Nach dem Kursupdate kontrollieren Sie in IntelliJ, ob Ihre Ergebnisse und die neuen Kursdateien da sind. Pushen Sie den Stand über **Git → Push** mit dem Ziel `origin/main` oder im Terminal mit `git push origin main`. Die zweite Person holt diesen Stand per Pull.
+
+### Arbeitsstand holen und übergeben
+
+Bei einer Übergabe gilt für beide Wege die gleiche Reihenfolge. Die nächste Person beginnt mit einem Pull. Klären Sie vorher, was mit offenen Änderungen in Ihrer Arbeitskopie passieren soll. Wer seine Arbeit fertig hat, sieht die geänderten Dateien durch, erstellt einen Commit und pusht ihn. Bei Übung 8 entstehen drei Commits für Entwurf, Java-Implementierung und integrierte Anwendung. [Übungsblatt 8](uebung-08.md)
+
+#### Übergabe über IntelliJ
+
+1. **Lokale Arbeitskopie ansehen.** Prüfen Sie im Fenster **Commit**, ob noch offene Änderungen vorliegen. Falls nötig, wechseln Sie über **Git → Branches → Local Branches → main → Checkout** zum lokalen Branch `main`.
+2. **Teamstand per Pull holen.** Öffnen Sie **Git → Pull**. Wählen Sie `origin` und `main`. Aktivieren Sie unter **Modify options** die Option `--ff-only` und klicken Sie auf **Pull**. Damit hält Git an, falls Ihr lokaler Stand und der Teamstand unterschiedliche neue Commits enthalten. [IntelliJ-Hilfe zum Pull](https://www.jetbrains.com/help/idea/sync-with-a-remote-repository.html#pull)
+3. **Nach der Bearbeitung committen.** Öffnen Sie das Fenster **Commit**. Wählen Sie die Dateien aus, die zu Ihrem Arbeitsschritt gehören, und sehen Sie die Änderungen durch. Schreiben Sie eine kurze Nachricht, zum Beispiel „Entwurf für Übung 8“, und klicken Sie **Commit**.
+4. **Commit pushen.** Öffnen Sie **Git → Push**. Prüfen Sie, ob das Ziel `origin/main` lautet, und klicken Sie **Push**. Geben Sie der anderen Person nach erfolgreichem Push Bescheid. [IntelliJ-Hilfe zu Commit und Push](https://www.jetbrains.com/help/idea/commit-and-push-changes.html)
+
+#### Übergabe im Terminal
+
+**Vor der Bearbeitung einen Pull ausführen.** Prüfen Sie mit `git status`, ob offene Änderungen vorliegen. Wechseln Sie bei Bedarf mit `git switch main` auf `main`. Holen Sie den Teamstand mit `git pull --ff-only origin main`.
+
+**Dateien auswählen, committen und pushen.**
+
+1. Sehen Sie mit `git status --short` nach, welche Dateien geändert wurden.
+2. Wählen Sie die Dateien für den Commit mit `git add` aus, zum Beispiel mit `git add docs/08-architektur/integration.md`. Sehen Sie mit `git diff --cached` nach, was in den Commit kommt. Öffnen Sie Bilder zur Kontrolle in IntelliJ.
+3. Speichern Sie mit `git commit -m "Entwurf fuer Uebung 8"`. Verwenden Sie für die nächsten Commits eine Nachricht, die zum jeweiligen Arbeitsschritt passt. Pushen Sie mit `git push origin main` und geben Sie der anderen Person nach erfolgreichem Push Bescheid.
+
+**Bei Konflikten oder Fehlermeldungen anhalten.** Das gilt auch, wenn Git einen Pull oder Push ablehnt. Lassen Sie alle Dateien wie sie sind. Zeigen Sie die Meldung sowie die betroffenen Dateien oder die Ausgabe von `git status` der Lehrperson. Verwenden Sie keinen Force-Push, keinen Reset und kein ungeprüftes Überschreiben.
 
 ## Begriffe und Ziele
 
@@ -99,7 +165,7 @@ Remote-Konfigurationen werden nicht mitgeklont. `origin` entsteht beim Klonen au
 
 ### Bestehendes Team-Repository
 
-Verwenden Sie Ihr vorhandenes Team-Repository weiter. Prüfen Sie mit `git remote -v`, ob `origin` bereits darauf zeigt. Dann entfällt die Umbenennung und Neuanlage; falls `vorlage` noch fehlt, ergänzen Sie nur:
+Verwenden Sie Ihr vorhandenes Team-Repository weiter. Prüfen Sie in **Git → Manage Remotes** oder mit `git remote -v`, ob `origin` darauf zeigt. Fehlt nur `vorlage`, fügen Sie die Adresse in IntelliJ über **+** hinzu. Geben Sie als Namen `vorlage` und als URL `https://github.com/HMFK07/Uebung3_SWE1.git` ein. Im Terminal entspricht das diesem Befehl.
 
 ```bash
 git remote add vorlage https://github.com/HMFK07/Uebung3_SWE1.git
@@ -110,6 +176,8 @@ Ist `vorlage` bereits korrekt vorhanden, ist auch dieser Befehl unnötig. Arbeit
 Dieser Ablauf setzt voraus, dass die Team-Historie von der Lehrvorlage abstammt. Ein unabhängig per `git init` oder aus einem ZIP angelegtes Repository kann beim Merge „unrelated histories“ melden. **Anhalten und technische Hilfe holen**; weder Historien erzwingen noch studentische Dateien ersetzen. Auch ein versehentlich mit README initialisiertes Ziel erfordert eine Klärung statt eines erzwungenen Pushs.
 
 ## Vor jeder Übung: Vorlage übernehmen und Branch anlegen
+
+Dieser Ablauf mit Übungsbranch gilt für die Übungen 4–7. Ab Übung 8 gilt der [gemeinsame Ablauf auf main](#ab-übung-8-gemeinsam-auf-main).
 
 Eine Person koordiniert das Update; die andere pausiert ihre Bearbeitung. Vorherige Übungsbranches sollen nach Review in `main` zusammengeführt sein.
 
@@ -156,7 +224,7 @@ Diese Erstellung gilt für einen **neuen** Branch. Existiert er lokal schon, ver
 
 ## Während der Übung: gemeinsamer Branch, abwechselnde Bearbeitung
 
-Bearbeiten Sie den gemeinsamen Übungsbranch abwechselnd und sprechen Sie die Übergabe ab. Vor der Übernahme holt die nächste Person bei sauberem Arbeitsbaum den aktuellen Stand:
+In den Übungen 4–7 bearbeiten Sie den gemeinsamen Übungsbranch abwechselnd und sprechen die Übergabe ab. Vor der Übernahme holt die nächste Person bei sauberem Arbeitsbaum den aktuellen Stand:
 
 ```bash
 git switch uebung-04-team
@@ -196,6 +264,8 @@ Sichern Sie beide eigenständig erstellten Diagramme gemeinsam in einem eigenen 
 Bewahren Sie das eigenständig erstellte Soll-Diagramm für den Vergleich auf. Die Ablage in Git ist freiwillig. Sichern Sie auf Ihrem Übungsbranch nach Aufgabe 2 den selbst getesteten Java-Code und das Implementierungsprotokoll. Ergänzen Sie nach Aufgabe 3 die PlantUML-Datei, das exportierte Bild und die Vergleichsergebnisse in einem weiteren Commit. Pushen Sie Ihre Commits zu `origin` und prüfen Sie die [Abgabe](uebung-06.md#abgabe) im Pull Request.
 
 ## Nach der Übung: Pull Request und Review
+
+Dieser Ablauf gilt für die Übungen 4–7.
 
 1. Prüfen Sie auf GitHub im **Team-Repository**, dass alle Arbeit auf dem Übungsbranch liegt. Erstellen Sie einen Pull Request mit Ziel (`base`) `main` und Ihrem gemeinsamen Übungsbranch als Quelle (`compare`).
 2. Beschreiben Sie kurz den Ausschnitt und Ihre tatsächlichen Prüfungen. Fordern Sie das andere Teammitglied zum Review auf. Prüfen Sie gemeinsam die Änderungen und die Commit-Liste. Kontrollieren Sie anhand der Anleitung zur jeweiligen Übung, ob die Stände getrennt erkennbar bleiben.
