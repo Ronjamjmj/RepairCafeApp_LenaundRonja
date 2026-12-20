@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.LocalDateTime;
 import java.util.Collections;
@@ -72,8 +73,13 @@ public final class ServerMain {
             Terminbuchungsergebnis ergebnis =
                     terminverwaltung.bucheDiagnosetermin(anfrage, zeitpunkt);
             return switch (ergebnis) {
-                case ERFOLGREICH -> new SWE1LocalHttpServer.Reply(
-                        200, "Termin erfolgreich gebucht: " + zeitpunkt + " bei " + jonas.getName() + ".");
+                case ERFOLGREICH -> {
+                    String formatierterTermin = zeitpunkt.format(
+                            DateTimeFormatter.ofPattern("dd.MM.yyyy 'um' HH:mm 'Uhr'"));
+                    yield new SWE1LocalHttpServer.Reply(
+                            200, "Termin erfolgreich gebucht: " + formatierterTermin
+                                    + " bei " + jonas.getName() + ".");
+                }
                 case TERMIN_NICHT_MEHR_FREI -> new SWE1LocalHttpServer.Reply(
                         409, "Dieser Termin ist leider nicht mehr frei.");
                 case TERMIN_NICHT_VERFUEGBAR -> new SWE1LocalHttpServer.Reply(

@@ -24,7 +24,7 @@ import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 
 public final class SWE1LocalHttpServer {
     private static final Logger LOGGER = Logger.getLogger(SWE1LocalHttpServer.class.getName());
-    private static final String HOST = "127.0.0.1";
+    private static final String HOST = "127.0.0.0";
     private static final int PORT = 8080;
     private static final String AUTHORITY = HOST + ":" + PORT;
     private static final String ORIGIN = "http://" + AUTHORITY;
