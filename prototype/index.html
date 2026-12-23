@@ -213,12 +213,16 @@
     .button {
       min-height: 46px;
       padding: 11px 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid transparent;
       border-radius: 11px;
       background: var(--green);
       color: #fff;
       cursor: pointer;
       font-weight: 700;
+      text-decoration: none;
     }
 
     .button:hover { background: var(--green-dark); }
@@ -413,11 +417,23 @@
           <small>Termin im Kalender der Helferin</small>
         </div>
       </div>
+      <p class="notice" id="calendar-notice" role="status" aria-live="polite" hidden></p>
+      <div class="actions">
+        <button class="button" type="button" id="google-calendar-connect">
+          Mit Google Kalender verbinden
+        </button>
+        <a class="button secondary" id="ical-download" href="#"
+           download="repaircafe-diagnosetermin.ics">Kalendereinladung speichern</a>
+      </div>
     </section>
   </main>
 
   <script>
     const screens = [...document.querySelectorAll("[data-screen]")];
+    document.querySelector("#ical-download").setAttribute(
+      "href",
+      "/api/termin-einladung.ics"
+    );
     const stepButtons = [...document.querySelectorAll("[data-step]")];
     const slotsContainer = document.querySelector("#date-options");
     const timeOptionsTemplate = document.querySelector("#time-options-template");
@@ -555,7 +571,12 @@
         const profile = profileText.trim().split(/\r?\n/);
         const location = locationText.trim();
         if (profile.length !== 3 || profile.some((value) => !value.trim()) || !location) {
-          throw new Error("Das Helferprofil oder der Terminort vom Server ist unvollständig.");
+          appointments = [];
+          appointmentsLoaded = true;
+          responseNotice.textContent =
+            "Das Helferprofil oder der Terminort vom Server ist unvollständig.";
+          responseNotice.hidden = false;
+          return;
         }
         appointments = appointmentsText.trim()
           ? appointmentsText.trim().split(/\r?\n/).map((value) => formatAppointment(value, location))
@@ -618,6 +639,24 @@
 
     retryLoadButton.addEventListener("click", loadBookingData);
     document.querySelector("#back-to-overview").addEventListener("click", () => showStep(0));
+    document.querySelector("#google-calendar-connect").addEventListener("click", async () => {
+      const calendarNotice = document.querySelector("#calendar-notice");
+      try {
+        const response = await fetch("/api/google/calendar/authorize");
+        const text = await response.text();
+        if (!response.ok) {
+          calendarNotice.textContent = text;
+          calendarNotice.hidden = false;
+          return;
+        }
+        window.location.href = text.trim();
+      } catch (error) {
+        calendarNotice.textContent =
+          "Google-Kalender konnte nicht geöffnet werden. Bitte iCal-Einladung verwenden.";
+        calendarNotice.hidden = false;
+      }
+    });
+
     bookButton.addEventListener("click", async () => {
       if (!selectedAppointment) return;
       bookButton.disabled = true;
