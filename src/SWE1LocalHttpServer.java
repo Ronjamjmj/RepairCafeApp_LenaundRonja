@@ -14,6 +14,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -29,6 +31,8 @@ public final class SWE1LocalHttpServer {
     private static final String AUTHORITY = HOST + ":" + PORT;
     private static final String ORIGIN = "http://" + AUTHORITY;
     private static final int MAX_FORM_BYTES = 4096;
+    private static final int TEST_THREAD_POOL_SIZE = 400;
+    private static final int HTTP_BACKLOG_SIZE = 400;
     private static final String TEXT = "text/plain; charset=UTF-8";
     private static final Map<String, String> STATIC_TYPES = Map.ofEntries(
             Map.entry("html", "text/html; charset=UTF-8"),
@@ -76,11 +80,15 @@ public final class SWE1LocalHttpServer {
         Path root = prototype.toRealPath();
         HttpServer server;
         try {
-            server = HttpServer.create(new InetSocketAddress(HOST, PORT), 0);
+            server = HttpServer.create(
+                    new InetSocketAddress(HOST, PORT),
+                    HTTP_BACKLOG_SIZE);
         } catch (BindException problem) {
             throw new IOException(ORIGIN + " ist bereits belegt. Stoppen Sie den Prozess am Port "
                     + PORT + " und starten Sie erneut.", problem);
         }
+        ExecutorService requestExecutor = Executors.newFixedThreadPool(TEST_THREAD_POOL_SIZE);
+        server.setExecutor(requestExecutor);
         server.createContext("/", exchange -> serve(exchange, root));
         server.start();
         System.out.println("Browser öffnen: " + ORIGIN + "/");
