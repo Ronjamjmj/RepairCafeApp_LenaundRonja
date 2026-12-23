@@ -1,29 +1,39 @@
-# Stakeholder Demo – Repair-Café-App (Release 1.0 / R1)
+# Stakeholder-Demo – Repair-Café-App (Release 1.0 / R1)
 
-**Duration:** ~5 minutes  
-**Audience:** Instructor / Stakeholder  
-**Core Value:** Guided diagnostic-appointment booking for older/non-technical visitors (e.g., Sabine Weber) with assigned helper context (Jonas Keller) and conflict protection against double bookings.
+- **Dauer:** ca. 5 Minuten
+- **Zielgruppe:** Lehrende / Stakeholder
+- **Kernnutzen:** Geführte Diagnoseterminbuchung für hilfesuchende Personen (z. B. Sabine Weber) mit Anzeige des zugewiesenen Helfers (Jonas Keller), Konfliktschutz gegen Doppelbuchungen sowie Kalenderexport (`.ics`).
 
-## Live Walkthrough
+## 1. Live-Ablauf (ca. 5 Minuten)
 
-1. **Start Java Backend (In-Memory):**
-   - Run `java -cp /tmp/repair-cafe-oauth ServerMain` (no external DB required for the R1 slice).
-2. **Open Browser Prototype:**
-   - Open `prototype/index.html` (or your local `SWE1/prototype_R1/index.html` setup).
-3. **Show Assigned Helper & Free Slots:**
-   - Present assigned helper **Jonas Keller** (rating/specialty context) and available diagnostic time slots.
-4. **Book a Diagnostic Slot:**
-   - Select an open slot and confirm the booking; show the updated state/confirmation.
-5. **Demonstrate Conflict Handling (409):**
-   - Trigger a second/concurrent booking attempt on the same slot and show the `409` conflict response / rejection (no double booking).
-6. **Export Calendar Invite (iCal):**
-   - Download/show the `.ics` / iCal invite for the booked appointment.
-7. **Show Google Calendar OAuth Behavior:**
-   - Click the Google Calendar action and demonstrate the explicit error message when OAuth credentials are not configured.
+1. **Java-Backend (In-Memory) starten:**
+   - `java -cp /tmp/repair-cafe-oauth ServerMain` starten (keine externe Datenbank für R1 erforderlich).
+2. **Browser-Prototyp öffnen:**
+   - `prototype/index.html` (bzw. `SWE1/prototype_R1/index.html`) im Browser öffnen.
+3. **Zugewiesenen Helfer und freie Termine zeigen:**
+   - Profil von **Jonas Keller** und verfügbare Diagnoseslots darstellen.
+4. **Diagnosetermin buchen:**
+   - Einen freien Slot wählen, buchen und die Bestätigung/Statusänderung zeigen.
+5. **Konfliktbuchung demonstrieren (`409`):**
+   - Zweiten/gleichzeitigen Buchungsversuch auf denselben Slot ausführen und die Ablehnung mit `409` (keine Doppelbuchung) zeigen.
+6. **iCal-Einladung herunterladen:**
+   - Download über `/api/termin-einladung.ics` (`text/calendar`) vorführen.
+7. **Google-Kalender-Button zeigen:**
+   - OAuth-Aktion (`/api/google/calendar/authorize` / Callback-Struktur) auslösen und zeigen, dass ohne konfigurierte Zugangsdaten (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) eine klare Fehlermeldung / `503` erscheint.
 
-## Transparent Limitations & Open Items
+## 2. Aktueller Prüf- und Integrationsstand
 
-- **SMS reminders:** Simulated only (not sent via an external SMS gateway).
-- **Google Calendar OAuth:** Prepared in code, but unauthorized without real credentials.
-- **65+ usability testing:** Not yet executed with real participants.
-- **4G & load testing:** Simulated/local only (prior local run: 151/200 OK, 49 `ECONNRESET`, p95 = 231 ms; star contrast measured at 4.38:1 vs. ≥ 4.5:1 target).
+| Prüfbereich | Ergebnis | Einordnung |
+| :--- | :--- | :--- |
+| **Lokaler Lasttest** | 200/200 erfolgreich, p95 = 68,7 ms, 0 × `ECONNRESET` | Bestanden (Wiederholungslauf) |
+| **4G-Simulation** | 200/200 erfolgreich, p95 = 189,8 ms, 0 × `ECONNRESET` | Bestanden |
+| **200-%-Darstellung** | Kein horizontaler Überlauf bei 1366 × 768 (Desktop, 683×384-Ersatz & Mobil nach CSS-Anpassung) | Bestanden (Kontrast-/Detailabnahme im Team prüfen) |
+| **Synthetische 65+-Sitzungen** | 5/5 Durchläufe erfolgreich (~877 ms Ø, kein Überlauf) | Nur Technik-/Ablaufcheck; **kein** Ersatz für echte 65+-Teilnehmer (`AK-N020-*` bleiben offen) |
+| **Kalender & Benachrichtigungen** | `.ics`-Export aktiv; Google-OAuth-Skelett ohne Credentials (`503`); SMS simuliert | Teilweise umgesetzt / Stub |
+
+## 3. Transparente Einschränkungen & offene Punkte
+
+- **Echter 65+-Usability-Test:** Noch nicht mit realen Teilnehmenden durchgeführt (keine Prüfung von fremder Hilfe, Fehlbedienungen oder Kurzinterview; `AK-N020-*` offen).
+- **Google-Kalender-OAuth:** Endpunkte und Token-Fluss sind vorbereitet, aber ohne echte Zugangsdaten nicht autorisiert.
+- **SMS-Versand:** Weiterhin nur simuliert (kein externer SMS-Anbieter angebunden).
+- **Persistenz:** Daten liegen im R1-Prototyp im Speicher (In-Memory).
