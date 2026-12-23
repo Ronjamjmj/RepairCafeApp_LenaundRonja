@@ -55,14 +55,18 @@ public final class SWE1LocalHttpServer {
         Reply handle(Map<String, String> fields);
     }
 
-    public record Reply(int status, String text) { }
+    public record Reply(int status, String text, String contentType) {
+        public Reply(int status, String text) {
+            this(status, text, TEXT);
+        }
+    }
 
     private final Map<String, Map<String, Endpoint>> routes = new HashMap<>();
 
     // Routen vor start() eintragen. Derselbe Pfad darf GET und POST anbieten.
     public void route(String method, String path, Endpoint endpoint) {
         if (!(method.equals("GET") || method.equals("POST"))
-                || !path.matches("/api(?:/[a-zA-Z0-9_-]+)+")) {
+                || !path.matches("/api(?:/[a-zA-Z0-9_.-]+)+")) {
             throw new IllegalArgumentException("Erwartet: GET oder POST und ein Pfad wie /api/echo.");
         }
         Map<String, Endpoint> methods = routes.computeIfAbsent(path, _ -> new LinkedHashMap<>());
@@ -246,7 +250,8 @@ public final class SWE1LocalHttpServer {
     private static void send(HttpExchange exchange, Reply reply) throws IOException {
         byte[] body = reply.text().getBytes(UTF_8);
         boolean hasBody = body.length > 0 && !exchange.getRequestMethod().equals("HEAD");
-        exchange.getResponseHeaders().set("Content-Type", TEXT);
+        exchange.getResponseHeaders().set("Content-Type",
+                reply.contentType() == null ? TEXT : reply.contentType());
         exchange.sendResponseHeaders(reply.status(), hasBody ? body.length : -1);
         if (hasBody) {
             exchange.getResponseBody().write(body);

@@ -33,7 +33,13 @@ public final class ServerMain {
             throw new IllegalStateException("Der Demo-Helfer konnte der Anfrage nicht zugewiesen werden.");
         }
 
-        Terminverwaltung terminverwaltung = new Terminverwaltung();
+        GoogleOAuthKalenderanbindung googleKalender =
+                new GoogleOAuthKalenderanbindung();
+        DemoSMSAnbindung demoSMS = new DemoSMSAnbindung();
+        DemoBenachrichtigungsversand benachrichtigungsversand =
+                new DemoBenachrichtigungsversand(googleKalender, demoSMS);
+        Terminverwaltung terminverwaltung =
+                new Terminverwaltung(benachrichtigungsversand);
         terminverwaltung.terminEintragen(new Diagnosetermin(
                 jonas, LocalDateTime.of(2026, 12, 12, 10, 0)));
         terminverwaltung.terminEintragen(new Diagnosetermin(
@@ -78,6 +84,55 @@ public final class ServerMain {
                 return new SWE1LocalHttpServer.Reply(400, "Diese Route akzeptiert keine Parameter.");
             }
             return new SWE1LocalHttpServer.Reply(200, "Werkstatt des Repair Cafés");
+        });
+
+        server.route("GET", "/api/google/calendar/authorize", fields -> {
+            if (!fields.isEmpty()) {
+                return new SWE1LocalHttpServer.Reply(400, "Diese Route akzeptiert keine Parameter.");
+            }
+            if (!googleKalender.istKonfiguriert()) {
+                return new SWE1LocalHttpServer.Reply(
+                        503,
+                        "Google-OAuth ist nicht konfiguriert. Setzen Sie GOOGLE_CLIENT_ID "
+                                + "und GOOGLE_CLIENT_SECRET.");
+            }
+            return new SWE1LocalHttpServer.Reply(
+                    200,
+                    googleKalender.erzeugeAutorisierungsUrl(),
+                    "text/plain; charset=UTF-8");
+        });
+
+        server.route("GET", "/api/google/calendar/callback", fields -> {
+            if (!fields.containsKey("code") || !fields.containsKey("state")
+                    || fields.size() != 2) {
+                return new SWE1LocalHttpServer.Reply(
+                        400,
+                        "OAuth-Callback erwartet code und state.");
+            }
+            try {
+                googleKalender.verarbeiteCallback(
+                        fields.get("code"),
+                        fields.get("state"));
+                return new SWE1LocalHttpServer.Reply(
+                        200,
+                        "Google-Kalender erfolgreich autorisiert.");
+            } catch (IllegalArgumentException | IllegalStateException problem) {
+                return new SWE1LocalHttpServer.Reply(400, problem.getMessage());
+            }
+        });
+
+        server.route("GET", "/api/termin-einladung.ics", fields -> {
+            if (!fields.isEmpty()) {
+                return new SWE1LocalHttpServer.Reply(400, "Diese Route akzeptiert keine Parameter.");
+            }
+            try {
+                return new SWE1LocalHttpServer.Reply(
+                        200,
+                        googleKalender.erzeugeICalEinladung(),
+                        "text/calendar; charset=UTF-8");
+            } catch (IllegalStateException problem) {
+                return new SWE1LocalHttpServer.Reply(409, problem.getMessage());
+            }
         });
 
         server.route("POST", "/api/termin-buchen", fields -> {

@@ -2,8 +2,7 @@ import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.EnumSet;
 
-public class Main {
-    public static void main(String[] args) {
+void main(String[] args) {
         if (args.length > 0) {
             System.out.println("Startargumente: " + String.join(", ", args));
         }
@@ -37,7 +36,7 @@ public class Main {
         testeDiagnoseterminBuchen(anfrage1, jonas);
     }
 
-    private static void testeHauptfall(
+    void testeHauptfall(
             IAnfrageverwaltung anfrageverwaltung,
             Reparaturanfrage anfrage,
             Nutzer passenderHelfer) {
@@ -55,7 +54,7 @@ public class Main {
         System.out.println("Zugewiesener Helfer: " + anfrage.getHelfer().getName());
     }
 
-    private static void testeFehlerfall(
+    void testeFehlerfall(
             IAnfrageverwaltung anfrageverwaltung,
             Nutzer unpassenderHelfer) {
         Reparaturanfrage neueAnfrage = new Reparaturanfrage(
@@ -83,13 +82,15 @@ public class Main {
                 + "einen professionellen Reparaturbetrieb oder den Hersteller.");
     }
 
-    private static void testeDiagnoseterminBuchen(
+    void testeDiagnoseterminBuchen(
             Reparaturanfrage anfrage,
             Nutzer zugewiesenerHelfer) {
+        DemoKalenderanbindung demoKalender = new DemoKalenderanbindung();
+        DemoSMSAnbindung demoSMS = new DemoSMSAnbindung();
         DemoBenachrichtigungsversand demoBenachrichtigungsversand =
-                new DemoBenachrichtigungsversand();
-        IBenachrichtigungsversand benachrichtigungsversand = demoBenachrichtigungsversand;
-        Terminverwaltung terminverwaltung = new Terminverwaltung(benachrichtigungsversand);
+                new DemoBenachrichtigungsversand(demoKalender, demoSMS);
+        Terminverwaltung terminverwaltung =
+                new Terminverwaltung(demoBenachrichtigungsversand);
         LocalDateTime gewaehlterZeitpunkt = LocalDateTime.of(2026, 12, 12, 10, 0);
         LocalDateTime weitererZeitpunkt = LocalDateTime.of(2026, 12, 12, 11, 0);
         terminverwaltung.terminEintragen(
@@ -109,6 +110,10 @@ public class Main {
                 "Gebuchter Diagnosetermin steht im Helferkalender");
         pruefe(demoBenachrichtigungsversand.getProtokoll().size() == 1,
                 "Terminbuchung wird an die Benachrichtigungsschnittstelle übergeben");
+        pruefe(demoKalender.getProtokoll().size() == 1,
+                "Terminbuchung wird an die Demo-Kalenderschnittstelle übergeben");
+        pruefe(demoSMS.getProtokoll().size() == 1,
+                "Terminbuchung wird an die Demo-SMS-Schnittstelle übergeben");
         System.out.println("Buchungsbestätigung (Konsolensimulation): "
                 + ergebnis + " – " + gewaehlterZeitpunkt);
 
@@ -133,9 +138,8 @@ public class Main {
                 + terminverwaltung.freieTermineFuer(zweiteAnfrage));
     }
 
-    private static void pruefe(boolean bedingung, String erwartung) {
+    void pruefe(boolean bedingung, String erwartung) {
         if (!bedingung) {
             throw new AssertionError("Test fehlgeschlagen: " + erwartung);
         }
     }
-}
