@@ -50,7 +50,7 @@
 
 * **Browser-Client (`SWE1/prototype_R1/index.html`):** Stellt Helferprofil und freie Terminslots dar, sendet die Buchungsanfrage an das Java-Backend und verarbeitet Erfolgs- sowie Konflikt-/Fehlerzustände.
 * **Anwendungs- & Fachlogik (Java-Komponenten gemäß `R1`–`R3`):**
-  * `Terminverwaltung` (stellt Schnittstelle `Terminvergabe` bereit): Abfragen freier Zeitfenster, atomare Verfügbarkeitsprüfung, Buchen und Sperren des Diagnosetermins (`[Java-Klassen aus prototype_R1 ergänzen, z. B. TerminService / BuchungsController]`).
+  * `Terminverwaltung` (stellt Schnittstelle `Terminvergabe` bereit): Abfragen freier Zeitfenster, atomare Verfügbarkeitsprüfung, Buchen und Sperren des Diagnosetermins.
   * `Anfrage-u. Geräteverwaltung`: Verknüpft den gebuchten Termin mit der Reparaturanfrage und aktualisiert den Status auf *„Diagnosetermin vereinbart“*.
   * `Rollen-u. Nutzerverwaltung`: Stellt Helferprofil und Fachgebiet/Bewertung bereit (`UC-04`).
   * `Persistenz / Datenbank` (In-Memory): Hält Helferdaten, Terminslots, Buchungsstatus und Reparaturanfragen für den Ablauf im Arbeitsspeicher vor.
@@ -85,4 +85,17 @@ Da der Fokus von Release 1.0 auf dem Kernablauf **„Diagnosetermin buchen“** 
 | **Pflege der Helfertermine (`F-130`, `UC-09`)** | Die freien Zeitfenster des Helfers werden beim Start als statische In-Memory-Slots initialisiert, statt über eine Admin-Maske der Mitgründerin (*Rosa*) eingetragen zu werden. | Verwaltungsansicht (`FE-3` / `FE-7`). |
 | **Externe Benachrichtigungen (`F-100`, `F-140`, `UC-07`)** | Der Versand von E-Mail- oder SMS-Bestätigungen bzw. Kalender-Syncs an externe Dienste erfolgt nicht real, sondern wird nur im Backend-Log / als UI-Status bestätigt. | **PB-04 (Teil 1)** für echte In-App-Statuskopplung; externe Kanäle in späteren Releases. |
 | **Diagnose, Ersatzteilempfehlung & Reparaturtermin (`F-040`–`F-060`)** | Nachgelagerte Schritte nach dem Diagnosetermin sind im R1-Prototyp noch nicht ausführbar. | **PB-04 (Teil 2)** in Release 1.1. |
-```[cite: 1, 2, 5, 6, 7]
+
+---
+
+## 6. Test- und Abnahmenotiz zu Release 1.0 (Stand: Prototyp-Prüfung)
+
+| Prüfbereich | Bezug | Gemessenes Ergebnis | Bewertung / Offener Punkt |
+| :--- | :--- | :--- | :--- |
+| **Lokale Seitenlade-Simulation** | `PB-01`, `ReqMOB-N030`, `AK-N030-1` | **151 / 200** Anfragen erfolgreich, **49** endeten mit `ECONNRESET` (24,5 % Abbruchquote); **p95 = 231 ms** für erfolgreiche Aufrufe. | **Nicht erfüllt / Nacharbeit nötig:** Kein echter 4G-Lasttest durchgeführt. Die 49 `ECONNRESET`-Abbrüche unter lokaler Last müssen untersucht werden. |
+| **Farbkontrast (Sternfarbe)** | `PB-02`, `ReqMOB-N010` | Gemessenes Kontrastverhältnis der Sternfarbe: **4,38:1**. | **Knapp verfehlt:** Zielwert ist **≥ 4,5:1** (WCAG 2.1 AA). Sternfarbe abdunkeln. |
+| **Schriftskalierung (200 %)** | `PB-02`, `ReqMOB-N010` | **Nicht durchgeführt.** | **Offen:** Manuelle Prüfung auf Überlappung/Abschneiden steht noch aus. |
+| **Usability-Test (Zielgruppe 65+)** | `PB-02`, `ReqMOB-N020`, `AK-N020-1` bis `4` | **Nicht durchgeführt.** | **Offen:** Test mit 5 Personen (65+) steht noch aus. |
+
+*Hinweis: Die Bewertung, Priorisierung und Einplanung dieser offenen Punkte für kommende Sprints erfolgt im Team in `releaseplanung.md` und `sprint-backlog.md`.*
+```[cite: 10]
