@@ -1,4 +1,4 @@
-# SWE1 – Übungen 3 bis 8, WS 2026/27
+# SWE1 – Übungen 3 bis 9, WS 2026/27
 
 ## Übungen
 
@@ -6,6 +6,7 @@
 
 | Übung                        | Thema                                           |
 | ---------------------------- | ----------------------------------------------- |
+| [Übung 9](kurs/uebung-09.md) | Release, Semesterabschluss und Zielarchitektur  |
 | [Übung 8](kurs/uebung-08.md) | Softwarearchitektur und Schnittstellen          |
 | [Übung 7](kurs/uebung-07.md) | Agile Planung und HTML-Klick-Prototyp           |
 | [Übung 6](kurs/uebung-06.md) | Aktivitätsdiagramm, Java und Soll-Ist-Vergleich |
