@@ -9,7 +9,7 @@
 1. **Java-Backend (In-Memory) starten:**
    - `java -cp /tmp/repair-cafe-oauth ServerMain` starten (keine externe Datenbank für R1 erforderlich).
 2. **Browser-Prototyp öffnen:**
-   - `prototype/index.html` (bzw. `SWE1/prototype_R1/index.html`) im Browser öffnen.
+   - `../../prototype/index.html` (bzw. `SWE1/prototype_R1/index.html`) im Browser öffnen.
 3. **Zugewiesenen Helfer und freie Termine zeigen:**
    - Profil von **Jonas Keller** und verfügbare Diagnoseslots darstellen.
 4. **Diagnosetermin buchen:**
