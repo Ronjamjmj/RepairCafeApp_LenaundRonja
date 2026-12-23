@@ -38,6 +38,10 @@ public final class ServerMain {
                 jonas, LocalDateTime.of(2026, 12, 12, 10, 0)));
         terminverwaltung.terminEintragen(new Diagnosetermin(
                 jonas, LocalDateTime.of(2026, 12, 12, 11, 0)));
+        terminverwaltung.terminEintragen(new Diagnosetermin(
+                jonas, LocalDateTime.of(2026, 12, 13, 10, 0)));
+        terminverwaltung.terminEintragen(new Diagnosetermin(
+                jonas, LocalDateTime.of(2026, 12, 13, 11, 0)));
 
         SWE1LocalHttpServer server = new SWE1LocalHttpServer();
 
