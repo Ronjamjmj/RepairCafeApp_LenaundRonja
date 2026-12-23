@@ -58,6 +58,24 @@ public final class ServerMain {
             return new SWE1LocalHttpServer.Reply(200, termine);
         });
 
+        server.route("GET", "/api/helferprofil", fields -> {
+            if (!fields.isEmpty()) {
+                return new SWE1LocalHttpServer.Reply(400, "Diese Route akzeptiert keine Parameter.");
+            }
+            String profil = String.join("\n",
+                    jonas.getName(),
+                    "Küchengeräte",
+                    "4,8");
+            return new SWE1LocalHttpServer.Reply(200, profil);
+        });
+
+        server.route("GET", "/api/termin-ort", fields -> {
+            if (!fields.isEmpty()) {
+                return new SWE1LocalHttpServer.Reply(400, "Diese Route akzeptiert keine Parameter.");
+            }
+            return new SWE1LocalHttpServer.Reply(200, "Werkstatt des Repair Cafés");
+        });
+
         server.route("POST", "/api/termin-buchen", fields -> {
             if (fields.size() != 1 || !fields.containsKey("zeitpunkt")) {
                 return new SWE1LocalHttpServer.Reply(400, "Erwartet wird das Feld zeitpunkt.");
@@ -78,7 +96,9 @@ public final class ServerMain {
                             DateTimeFormatter.ofPattern("dd.MM.yyyy 'um' HH:mm 'Uhr'"));
                     yield new SWE1LocalHttpServer.Reply(
                             200, "Termin erfolgreich gebucht: " + formatierterTermin
-                                    + " bei " + jonas.getName() + ".");
+                                    + " bei " + jonas.getName()
+                                    + ". Status der Reparaturanfrage: Diagnosetermin vereinbart."
+                                    + " Termin im Helferkalender vermerkt.");
                 }
                 case TERMIN_NICHT_MEHR_FREI -> new SWE1LocalHttpServer.Reply(
                         409, "Dieser Termin ist leider nicht mehr frei.");

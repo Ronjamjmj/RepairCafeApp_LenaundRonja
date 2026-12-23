@@ -1,0 +1,54 @@
+@startuml
+title Diagnosetermin buchen - Ist-Ablauf (angepasst)
+
+start
+
+:Terminverwaltung initialisieren\n(In-Memory-Testdaten);
+
+:Termine fuer zugewiesenen\nHelfer eintragen;
+if (Werte vollstaendig?) then (nein)
+  :Fehler: Terminwert fehlt;
+  stop
+endif
+
+if (Doppelter Slot vorhanden?) then (ja)
+  :Fehler: Termin bereits eingetragen;
+  stop
+endif
+
+:Freie Termine fuer Anfrage\nund Helfer ermitteln;
+if (Anfrage oder Helfer fehlt?) then (ja)
+  :Fehler: Vorbedingung nicht erfuellt;
+  stop
+endif
+
+:Freie Termine ausgeben;
+
+repeat
+  :Buchung fuer gewaehlten\nZeitpunkt anfordern;
+
+  if (Slot existiert noch?) then (nein)
+    :TERMIN_NICHT_VERFUEGBAR;
+  elseif (Slot bereits gebucht?) then (ja)
+    :TERMIN_NICHT_MEHR_FREI;
+    note right
+      Soll-Anpassung (PB-03):
+      UI-Meldung + Neuladen der Liste
+      statt Konsolensimulation.
+    end note
+  else (frei)
+    :Anfrage am Termin speichern;
+    :Status auf "Diagnosetermin vereinbart"\nsetzen (PB-04 Teil 1);
+    :ERFOLGREICH;
+    break
+  endif
+repeat while (Erneuter Versuch?) is (ja)
+
+if (Buchung erfolgreich?) then (ja)
+  :Bestaetigung anzeigen\n(UI-Statuskopplung statt Konsole);
+else (nein)
+  :Abbruch / Konflikt dokumentiert;
+endif
+
+stop
+@enduml

@@ -86,7 +86,10 @@ public class Main {
     private static void testeDiagnoseterminBuchen(
             Reparaturanfrage anfrage,
             Nutzer zugewiesenerHelfer) {
-        Terminverwaltung terminverwaltung = new Terminverwaltung();
+        DemoBenachrichtigungsversand demoBenachrichtigungsversand =
+                new DemoBenachrichtigungsversand();
+        IBenachrichtigungsversand benachrichtigungsversand = demoBenachrichtigungsversand;
+        Terminverwaltung terminverwaltung = new Terminverwaltung(benachrichtigungsversand);
         LocalDateTime gewaehlterZeitpunkt = LocalDateTime.of(2026, 12, 12, 10, 0);
         LocalDateTime weitererZeitpunkt = LocalDateTime.of(2026, 12, 12, 11, 0);
         terminverwaltung.terminEintragen(
@@ -100,8 +103,12 @@ public class Main {
                 terminverwaltung.bucheDiagnosetermin(anfrage, gewaehlterZeitpunkt);
         pruefe(ergebnis == Terminbuchungsergebnis.ERFOLGREICH,
                 "Buchung eines freien Diagnosetermins gelingt");
+        pruefe(anfrage.getStatus() == AnfrageStatus.DIAGNOSETERMIN_VEREINBART,
+                "Buchung setzt den Status auf DIAGNOSETERMIN_VEREINBART");
         pruefe(terminverwaltung.termineImKalender(zugewiesenerHelfer).size() == 1,
                 "Gebuchter Diagnosetermin steht im Helferkalender");
+        pruefe(demoBenachrichtigungsversand.getProtokoll().size() == 1,
+                "Terminbuchung wird an die Benachrichtigungsschnittstelle übergeben");
         System.out.println("Buchungsbestätigung (Konsolensimulation): "
                 + ergebnis + " – " + gewaehlterZeitpunkt);
 
@@ -119,6 +126,8 @@ public class Main {
                 terminverwaltung.bucheDiagnosetermin(zweiteAnfrage, gewaehlterZeitpunkt);
         pruefe(konflikt == Terminbuchungsergebnis.TERMIN_NICHT_MEHR_FREI,
                 "Bereits gebuchter Diagnosetermin kann nicht doppelt gebucht werden");
+        pruefe(zweiteAnfrage.getStatus() == AnfrageStatus.OFFEN,
+                "Fehlgeschlagene Buchung lässt den Status unverändert");
         System.out.println("Konfliktmeldung: Dieser Termin ist leider nicht mehr frei.");
         System.out.println("Aktualisierte freie Termine: "
                 + terminverwaltung.freieTermineFuer(zweiteAnfrage));

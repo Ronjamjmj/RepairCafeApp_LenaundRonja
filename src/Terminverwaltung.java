@@ -6,6 +6,15 @@ import java.util.stream.Collectors;
 
 public class Terminverwaltung {
     private final List<Diagnosetermin> termine = new ArrayList<>();
+    private final IBenachrichtigungsversand benachrichtigungsversand;
+
+    public Terminverwaltung() {
+        this(new DemoBenachrichtigungsversand());
+    }
+
+    public Terminverwaltung(IBenachrichtigungsversand benachrichtigungsversand) {
+        this.benachrichtigungsversand = Objects.requireNonNull(benachrichtigungsversand);
+    }
 
     public synchronized void terminEintragen(Diagnosetermin termin) {
         Objects.requireNonNull(termin);
@@ -45,6 +54,8 @@ public class Terminverwaltung {
         }
 
         termin.buchen(anfrage);
+        anfrage.statusAktualisieren(AnfrageStatus.DIAGNOSETERMIN_VEREINBART);
+        benachrichtigungsversand.terminGebucht(anfrage, termin);
         return Terminbuchungsergebnis.ERFOLGREICH;
     }
 

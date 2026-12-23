@@ -2,5 +2,6 @@
 public enum AnfrageStatus {
     NEU,
     OFFEN,
-    ZUGEWIESEN
+    ZUGEWIESEN,
+    DIAGNOSETERMIN_VEREINBART
 }
