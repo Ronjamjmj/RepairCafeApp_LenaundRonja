@@ -69,18 +69,32 @@
 
 | Akzeptanzkriterium / Prüfpunkt | Beobachtetes Ergebnis | Status |
 | :--- | :--- | :--- |
-| Buchung & Konfliktbehandlung (`AK-030-1`, `AK-030-2`) | Freier Slot wird gebucht; zweiter gleichzeitiger Versuch liefert `409` | erfüllt (lokal/In-Memory) |
-| Lokaler Lasttest (`ReqMOB-N030`) | 200/200 erfolgreich, p95 = 68,7 ms, 0 × `ECONNRESET` (Wiederholungslauf nach früherem Lauf mit 151/200) | erfüllt (lokal) |
-| 4G-Simulation (`AK-N030-1`) | 200/200 erfolgreich, p95 = 189,8 ms, 0 × `ECONNRESET` | erfüllt (simuliert) |
-| 200-%-Darstellung (`ReqMOB-N010`) | Desktop, 683×384-Zoom-Ersatz & Mobil ohne horizontalen Überlauf nach CSS-Fix in `prototype/index.html` | erfüllt (Layout) |
-| Sternfarbe-Kontrast (`ReqMOB-N010`) | Gemessen 4,38:1 (Ziel ≥ 4,5:1) | nicht erfüllt (CSS-Fix abdunkeln & nachprüfen) |
-| Synthetische 65+-Abläufe | 5/5 automatisierte Browser-Durchläufe (~877 ms Ø, inkl. isoliertem Tastaturtest) | nur Technik-Check |
+| Buchung & Konfliktbehandlung (`AK-030-1`, `AK-030-2`) | Java-Selbsttest erfolgreich; HTTP-Buchung eines freien Slots `200`, erneuter Versuch desselben Slots `409` | Lokal/In-Memory geprüft; keine Persistenz über Neustart |
+| Lokaler Paralleltest (`ReqMOB-N030`) | 200 parallele `GET /api/termine`: 200/200 erfolgreich, p95 = 139,1 ms, 0 × `ECONNRESET` | Lokaler Endpunkt-Test bestanden; kein vollständiger Seitenlade-/Produktionslasttest |
+| Latenz-Simulation (Bezug zu `AK-N030-1`) | 200/200 erfolgreich, 0 × `ECONNRESET`; 100 ms künstliche clientseitige Wartezeit vor jedem Aufruf; HTTP-p95 = 41,8 ms, Client-p95 inkl. Wartezeit = 146,8 ms | Nur lokale Wartezeit-Simulation; keine echte 4G-Verbindung, Netzwerklatenz- oder Bandbreitendrosselung |
+| 200-%-Browserzoom (`ReqMOB-N010`) | Desktop 1366×768 mit 200-%-CSS-Zoom, 683×384-Zoom-Ersatz und Mobil 390×844 mit 200-%-CSS-Zoom: kein horizontaler Überlauf | Browser-Layout-Check bestanden; Systemschrift-Skalierung auf Android/iOS nicht geprüft |
+| Sternfarbe-Kontrast (`ReqMOB-N010`) | CSS-Farbe `#a46a09`; Browser-CSS-Messung auf Weiß = 4,52:1 (Ziel ≥ 4,5:1) | Kontrastziel für Sternfarbe erfüllt; keine vollständige Kontrastprüfung aller Oberflächenelemente |
+| Synthetische Buchungsabläufe | 5/5 automatisierte Browserdurchläufe erfolgreich (~877 ms Ø; Desktop, 200-%-Zoom, Mobil, verzögerter Clientaufruf und isolierte Tastaturbedienung) | Nur technischer Ablaufcheck; keine menschlichen Teilnehmenden |
 | Echter 65+-Usability-Test (`AK-N020-1` bis `4`) | Keine realen Teilnehmer durchgeführt | **nicht geprüft / offen** |
+| iCal-Einladung | Nach Buchung `GET /api/termin-einladung.ics`: HTTP `200`, `text/calendar`; `VCALENDAR`/`VEVENT`, Start-/Endzeit geprüft; Browserdownload erfolgreich | Lokaler iCal-Export geprüft; kein externer Kalenderdienst |
+| Google-OAuth / Kalender | Ohne Credentials: Autorisierungsroute `503`, sichtbarer Browserhinweis; Callback mit ungültigem `state` `400` | Fehlerpfade geprüft; OAuth-Consent, Token-Austausch und echtes Google-Kalenderereignis mangels Credentials nicht verifiziert |
+| Kalender-/SMS-Demo-Adapter | Java-Selbsttest und HTTP-Buchung lösen lokale Demo-Protokolle aus | Adapteraufruf lokal geprüft; kein echter SMS-Versand |
+
+**Zusätzliche technische Prüfungen im separaten Docker-Lab (nicht im Team-Repository):**
+
+| Prüfpunkt | Beobachtetes Ergebnis | Status |
+| :--- | :--- | :--- |
+| Java-Kompilierung im Lab | erfolgreich | bestanden (Lab-Kopie) |
+| Workflow-YAML-Syntax | erfolgreich validiert | bestanden (Lab-Kopie) |
+| GitHub Actions: Container-Image bauen und nach GHCR veröffentlichen | Build und Push erfolgreich | bestanden (Lab-Kopie) |
+| Lokaler Docker-Image-Build | Nicht ausgeführt, da Docker lokal nicht verfügbar war | nicht geprüft |
+| Azure-End-to-End: neue Version starten und ausliefern | Ein Deploy-Lauf wurde als erfolgreich angezeigt, aber die Web App zeigte weiterhin die alte Seite; Start der neuen Container-Version nicht bestätigt | nicht verifiziert |
 
 ### 4.3 Was fehlt oder nur simuliert wird
 - **In-Memory-Persistenz:** Keine dauerhafte Datenbank; Daten werden beim Server-Neustart zurückgesetzt.
 - **SMS-Versand (`F-100`, `UC-07`):** Nur lokal über `DemoSMSAnbindung` simuliert (kein externer SMS-Anbieter).
-- **Google-Kalender-OAuth:** Ohne `GOOGLE_CLIENT_ID` und `GOOGLE_CLIENT_SECRET` nicht autorisiert (`503`).
+- **Google-Kalender-OAuth:** Autorisierungs-/Callback-Fehlerpfade sind geprüft; ohne `GOOGLE_CLIENT_ID` und `GOOGLE_CLIENT_SECRET` keine Autorisierung (`503`) und kein echter Google-Kalendereintrag.
+- **Netzwerk-/Geräteabnahme:** Keine echte 4G-Verbindung und keine Systemschriftprüfung auf Android/iOS; die Latenz- und Zoomprüfungen waren lokale Simulationen.
 - **Nachgelagerte Features:** Login/Registrierung (`F-010`), Ersatzteilempfehlung (`F-040`/`F-050`), Reparaturtermin (`F-060`) sowie der reale 65+-Usability-Test (`AK-N020-*`).
 
 ---
@@ -91,7 +105,7 @@
 2. **Modelle:** `Terminverwaltung` / `Terminvergabe` (Review `R1`), `klassendiagramm_update.mmd` (`Termin`, `Reparaturanfrage`) & Soll-Aktivitätsdiagramm (`Soll_Diagnosetermin_PIN.png`)
 3. **Planung:** `PB-01`, `PB-02`, `PB-03` (Sprint 1, Release 1.0)
 4. **Implementierung:** `ServerMain` + `Terminverwaltung` + `prototype/index.html` + `/api/termin-einladung.ics`
-5. **Akzeptanztest:** Buchung + `409`-Konfliktfall + Last-/4G-Simulation (200/200) + 200-%-Prüfung (offen: Sternfarbe `4,38:1` & realer 65+-Test)
+5. **Akzeptanztest:** Java-/HTTP-Buchung (`200`) + Konflikt (`409`) + lokaler Paralleltest (200/200, p95 139,1 ms) + clientseitige Wartezeit-Simulation (200/200, Client-p95 146,8 ms) + 200-%-Browserzoom ohne horizontalen Überlauf + Sternfarbe-Kontrast `4,52:1` + lokaler iCal-Download (`200`, `text/calendar`). Offen bleiben echter 4G-/Produktionslasttest, Systemschriftprüfung auf Android/iOS, erfolgreicher Google-OAuth mit echten Credentials und realer 65+-Usability-Test.
 
 ---
 
@@ -99,11 +113,36 @@
 
 | Bereich | Geplant / Modelliert | Tatsächliche Umsetzung (R1) | Begründung / Nächster Schritt |
 | :--- | :--- | :--- | :--- |
-| **Datenhaltung** | `Persistenz / Datenbank` (`R2`) | In-Memory im Java-Server | Für den R1-Prototyp ausreichend; dauerhafte DB in späteren Ausbaustufen |
+| **Datenhaltung** | `Persistenz / Datenbank` (`R2`) | In-Memory im Java-Server | Für den R1-Prototyp ausreichend; dauerhafte DB in späteren Ausbaustufen (siehe Abschnitt 7) |
 | **Benachrichtigung & Kanäle** | `IBenachrichtigungsdienst` / `Kontaktangabe` im Klassenmodell vs. `SMS-Dienst` im digitalen Komponentendiagramm | `.ics`-Download aktiv, Google-OAuth vorbereitet (`503`), SMS lokal über `DemoSMSAnbindung` simuliert | Keine externen API-Tokens / Zugangsdaten im Projekt; Komponentendiagramm kanaloffen angleichen |
 | **Schnittstellennamen** | Skizze (`ITerminplanung`, `IErsatzteilempfehlung`, `IAnfrageverwaltung`) vs. Review/Digital (`Terminverwaltung`, `Terminvergabe`, `Datenspeicherung`) | Im Backend als `Terminverwaltung`, `IKalenderanbindung`, `ISMSAnbindung` umgesetzt | Einheitliches Mapping zwischen Modellen und Code dokumentieren (`PB-05`) |
-| **Kontrast & Usability** | ≥ 4,5:1 & realer 65+-Test (`ReqMOB-N010`, `N020`) | Sternfarbe `4,38:1`; 5/5 nur synthetisch | CSS-Anpassung & realer Teilnehmer-Test als offene Punkte in R1 führen |
+| **Kontrast & Usability** | ≥ 4,5:1, Systemschriftprüfung & realer 65+-Test (`ReqMOB-N010`, `N020`) | Sternfarbe `#a46a09`: 4,52:1 auf Weiß; 5/5 nur synthetische Browserläufe | Sternkontrast erfüllt; Systemschriftprüfung auf Geräten und realen Teilnehmer-Test als offene Punkte in R1 führen |
 | **Modell-Stand & Scope** | `klassendiagramm_update.mmd` & Skizze zeigen bereits `Ersatzteilempfehlung`, `REPARATUR`, `Kontaktangabe`; `Soll_Diagnosetermin_update.puml` hat im Titel noch „Ist-Ablauf (angepasst)“ | Prototyp bildet nur den Diagnosetermin (Release 1.0) ab | Titel in `Soll_Diagnosetermin_update.puml` korrigieren; nachgelagerte Features in Release 1.1 (`PB-04 Teil 2`) |
-```[cite: 1, 2, 3, 4, 5, 6, 7, 10, 12, 13, 14, 16, 17, 18, 19, 20]
 
-```
+---
+
+## 7. Zielarchitektur, Deployment und Architekturentscheidung (Aufgabe 9)
+
+### 7.1 Zielarchitektur (Komponenten und Schnittstellen)
+Aufbauend auf dem Release-1.0-Stand (Browser-Prototyp `index.html`, Java-Backend, In-Memory-Haltung, iCal-Export, OAuth-Skelette mit `503`-Fallback sowie lokale Demo-Adapter für SMS/Kalender) trennt die Zielarchitektur Präsentation, zustandslose Fachlogik, persistente Datenhaltung und externe Integrationen:
+
+- **Clients:** Responsive Web-Clients (Desktop, Tablet, Smartphone) über HTTPS; statische Auslieferung entkoppelt von der API.
+- **Backend (Java-Container):**
+  - *API- & Konfigurationsschicht:* Validierung, Fehlerbilder (inkl. `409` bei Buchungskonflikten und `503` bei fehlenden OAuth-Credentials).
+  - *Fachkomponente Terminbuchung:* Slot-Prüfung, atomare Reservierung, Statusübergang auf *„Diagnosetermin vereinbart“*.
+  - *iCal-Modul:* Erzeugung von `.ics`-Dateien (`text/calendar`).
+  - *Adapter-/Port-Schicht:* Kapselung von Google OAuth, Kalender- und SMS-Anbindung (lokale Demo-/Null-Adapter im Testbetrieb).
+- **Datenhaltung:** Relationale Datenbank für Termine, Anfragen, Helferzuordnungen und Audit-Logs; optionaler Kurzzeit-Cache/Lock für hohe Gleichzeitigkeit.
+- **Externe Dienste:** Google OAuth/OIDC, externe Kalender-APIs und SMS-Gateway (im Lehr-/Demobetrieb mit fiktiven Daten bzw. Stubs).
+
+### 7.2 Ziel-Deployment und Betrieb
+- **Gemeinsam vs. getrennt:**
+  - *Getrennt betrieben:* Datenbank (inkl. Backups) und Backend-Container laufen getrennt, damit Deployments und Skalierung unabhängig bleiben.
+  - *Gemeinsam verpackt:* Die Java-Fachkomponenten (API, Buchung, iCal, Ports) laufen als ein modularer Container (Modular Monolith), um Betriebs- und Netzwerkkomplexität gering zu halten.
+- **Internetzugriff der Clients:** Clients verbinden sich über TLS/HTTPS gegen ein Reverse-Proxy-/Ingress-Gateway (Rate Limiting, Security Headers, Routing); interne Kommunikation zwischen Gateway, Backend und DB erfolgt im privaten Netz.
+- **Dauerhafte Datenspeicherung:** In der relationalen Datenbank mit automatisierten Snapshots und getrennten Test-/Demo-Umgebungen (keine Produktivdaten, keine Secrets im Image).
+
+### 7.3 Architekturentscheidung & Qualitätsanforderung
+- **Entscheidung:** *Modularer Java-Container (Modular Monolith) + externe relationale Datenbank* anstelle einer Microservices-Zerlegung oder Beibehaltung der In-Memory-Haltung.
+- **Begründung (Skalierbarkeit & Änderbarkeit):** Für viele gleichzeitige Zugriffe reicht horizontales Skalieren zustandsloser Backend-Instanzen bei zentraler DB-Transaktionssicherheit (verhindert Doppelbuchungen). Gleichzeitig bleiben fachliche Grenzen (Buchung, iCal, Adapter) im Code sauber trennbar, ohne verteilte Transaktionen und hohen Betriebsaufwand für ein kleines Team.
+- **Nächster Entwicklungsschritt:** Einführung eines Repository-Interfaces mit persistenter DB-Migration (Flyway/Liquibase) inklusive pessimistischer/optimistischer Nebenläufigkeitskontrolle auf dem Slot-Buchungspfad sowie ein automatisierter Container-Smoke-Test (`PORT`-Binding, Health-Check, `409`-Konflikt, `.ics`-Export).
